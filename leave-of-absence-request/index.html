@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../components/site.css?v=8e63305a">
+<link rel="stylesheet" href="../components/site.css?v=ad870019">
 <link rel="stylesheet" href="../components/theme-departure-board.css?v=e0640ebf">
 <link rel="stylesheet" href="../components/case-study.css?v=41334126">
 </head>
@@ -29,6 +29,15 @@
   </nav>
 </header>
 </div>
+<script>
+  // adds the header shadow once the page scrolls
+  (() => {
+    const bar = document.querySelector(".site-bar");
+    const update = () => bar.classList.toggle("is-scrolled", window.scrollY > 4);
+    update();
+    addEventListener("scroll", update, { passive: true });
+  })();
+</script>
 
 <main class="case-study">
 
