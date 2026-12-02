@@ -6,8 +6,9 @@
 .lab { max-width:1120px; margin:0 auto; padding:64px 24px 96px; }
 
 /* ---------- paper ---------- */
-/* each sheet sits at its own slight angle, with a hairline shadow so white paper reads on mint */
-.lab-sheet { position:relative; transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(0 1px 0 rgba(0, 0, 0, .18)); }
+/* each sheet sits at its own slight angle and lifts a little off the mint: a solid, unblurred shadow
+   that follows the torn edge. A quieter cousin of the boarding pass shadow (3px solid ink). */
+.lab-sheet { position:relative; transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(3px 4px 0 rgba(17, 17, 17, .16)); }
 .lab-paper {
   position:relative;
   height:100%;
