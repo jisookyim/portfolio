@@ -125,7 +125,8 @@ const heroHtml = `<section class="hero" aria-label="From and to" data-interval="
 </section>`;
 
 // --- stamp postcards: content/stamps.json, read by components/stamp-postcards.js ---
-const stampData = JSON.stringify(JSON.parse(read("content/stamps.json"))).replace(/</g, "\\u003c");
+const stamps = JSON.parse(read("content/stamps.json"));
+const stampData = JSON.stringify(stamps).replace(/</g, "\\u003c");
 
 // --- assemble ---
 const home = homeTemplate

@@ -15,6 +15,7 @@
   margin: 0;
   padding: 32px;
   border: 2px solid var(--ink);
+  border-radius: 12px;
   background: var(--paper);
 }
 

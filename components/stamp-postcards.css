@@ -77,10 +77,23 @@
   background: var(--deck);
   border-right: 2px solid var(--ink);
 }
-.pc-picture > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pc-picture > img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* every postcard keeps the same layout. The whole photo always shows (no crop); any space around a
+   tall or narrow photo is filled with a soft, light blur of the same photo, never a flat color. */
+.pc-picture.has-photo { overflow: hidden; background: var(--paper); }
+.pc-picture.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: var(--photo) center / cover no-repeat;
+  filter: blur(28px) saturate(1.1);
+  opacity: .9;
+}
 
 /* piano: the video only loads after pressing play, then fills the whole card */
 .pc-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+/* before playing, the video poster fills the whole picture side; once playing, the card goes full width at 16:9 */
+.pc-postcard:not(.is-playing) .pc-video-box { height: 100%; aspect-ratio: auto; }
 .pc-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer; }
 .pc-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pc-play-icon {
@@ -255,3 +268,9 @@
   .pc-overlay, .pc-pop { animation: none; }
   .pc-card.leaving-next, .pc-card.leaving-prev { opacity: 1; transform: none; }
 }
+
+/* corners and elevation follow DESIGN.md: the popup is a main object (14px corners, 3px solid shadow),
+   the postcard inside is an image plate (8px), and buttons match (8px). The perforated stamp keeps its edge. */
+.pc-pop { border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.pc-postcard { border-radius: 8px; overflow: hidden; }
+.pc-btn { border-radius: 8px; }
