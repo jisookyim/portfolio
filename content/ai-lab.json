@@ -1,9 +1,20 @@
 {
   "title": "AI Lab",
   "intro": "A collection of my perspectives and experiments as I explore how AI is reshaping the design practice",
+  "arrival_card": {
+    "destination": "AI Lab",
+    "purpose": "exploring",
+    "length_of_stay": "ongoing"
+  },
+  "stamp": {
+    "top": "Port of Entry",
+    "middle": "Admitted",
+    "bottom": "Design"
+  },
   "entries": [
     {
       "title": "Nivan Podcast",
+      "type": "podcast",
       "source": "YouTube",
       "cta_text": "Hear my POV on AI and the design process",
       "href": "https://www.youtube.com/watch?v=5SCX2DVEbYU",
@@ -14,6 +25,7 @@
     },
     {
       "title": "AI-Native Design System",
+      "type": "build",
       "source": "LinkedIn post",
       "cta_text": "Learn how I built my scented candle site with a native AI design system",
       "href": "https://www.linkedin.com/posts/jisookyim_after-all-the-doom-and-gloom-about-ai-impacting-activity-7455971846342238208-A1Mc",
@@ -24,6 +36,7 @@
     },
     {
       "title": "AI-Enabled Research",
+      "type": "research",
       "source": "LinkedIn post",
       "cta_text": "Explore how synthetic users and AI agents can support user research",
       "href": "https://www.linkedin.com/posts/jisookyim_what-if-you-could-walk-into-user-research-activity-7453853886760792064-idXP",
@@ -34,6 +47,7 @@
     },
     {
       "title": "Pieces of Travel Puzzle",
+      "type": "concept",
       "source": "LinkedIn post",
       "cta_text": "Discover how my hobby of solo traveling inspired a digital jigsaw puzzle concept",
       "href": "https://www.linkedin.com/posts/jisookyim_most-of-my-design-work-starts-with-a-user-activity-7469402841804083200-_4EL",
@@ -44,6 +58,7 @@
     },
     {
       "title": "Vibe Drop Game",
+      "type": "game",
       "source": "LinkedIn post",
       "cta_text": "Learn how I built a game inspired by my Swatch watch collection",
       "href": "https://www.linkedin.com/posts/jisookyim_happy-swiss-national-day-and-what-activity-7489367643129491456-NVTW",
