@@ -3,13 +3,13 @@
   "cover_alt": "Two overlapping screens: the analytics home page and the full-screen AI Assistant chat creating a report.",
   "cover_width": 1943,
   "cover_height": 1375,
-  "summary": "To empower clients to meet their own analytics needs, the business set out to design an AI-driven report authoring experience that reduces manual support demands and improves overall client satisfaction. This initiative aimed to simplify complex reporting tasks through intuitive AI assistance, giving clients greater control and confidence with their reports.",
+  "summary": "Clients couldn’t get to their own analytics, so every report became a request to an already backlogged client team. I led design for an AI assistant that lets clients find, edit, and create reports just by asking. The key call was scoping it to reports, the one job most users did every week, instead of an assistant that tried to do everything.",
   "details": [
     {
       "label": "Role",
       "items": [
-        "Product design lead: Design direction and strategy",
-        "Guidance for designers, including a content designer and a researcher"
+        "Product design lead: set the design direction and scope for the AI assistant",
+        "Led 2 product designers, a content designer, and a researcher"
       ]
     },
     {
@@ -32,44 +32,58 @@
   ],
   "sections": [
     {
-      "heading": "Problem",
+      "heading": "The Challenge",
       "blocks": [
         {
           "type": "text",
-          "text": "Clients struggled to self-service access to their analytics around their employee experience, and over-reliance on client teams caused inefficiencies. High level pain points included:"
+          "text": "Clients struggled to get to their own analytics about their employee experience, so they leaned on client teams for every report. Requests piled up, and everyone waited:"
         },
         {
           "type": "list",
           "items": [
             "Analytics were scattered across multiple platforms",
-            "Non-tech savvy users struggled with manually creating reports and dashboards",
-            "Clients’ ad-hoc requests resulted in delays, adding to client frustration"
+            "Non-tech-savvy users struggled to create reports and dashboards on their own",
+            "Ad-hoc requests caused delays, adding to client frustration and straining trust"
           ]
+        },
+        {
+          "type": "text",
+          "text": "The question I set for the team: how can AI help clients of every skill level get their analytics faster, while reducing the load on client teams?"
         }
       ]
     },
     {
-      "heading": "Solution",
+      "heading": "Key Decisions",
       "blocks": [
-        {
-          "type": "text",
-          "text": "How can AI help clients with different technical skills get their analytics faster and easier, while decreasing the need for client team support?"
-        },
         {
           "type": "cards",
           "items": [
             {
               "icon": "target",
-              "title": "Narrow Down the Scope",
+              "title": "Scope It to Reports",
               "text": [
-                "Focus on report capabilities: find, modify, create"
+                "AI could touch every analytics task. I focused the assistant on the job users did most: finding, editing, and creating reports. That kept the first release valuable and buildable in a quarter."
               ]
             },
             {
               "icon": "chat",
-              "title": "GenAI Chat Experience",
+              "title": "Build for What’s Next",
               "text": [
-                "Intuitive conversational experience, regardless of level of data expertise"
+                "With the engineering lead, I chose a full-screen chat window from day one, so future dashboards and data visualizations wouldn’t force a redesign."
+              ]
+            },
+            {
+              "icon": "eye",
+              "title": "Make AI Output Unmistakable",
+              "text": [
+                "Anything the AI created or changed had to be instantly recognizable. That became the foundation for AI design patterns and chat voice and tone."
+              ]
+            },
+            {
+              "icon": "compare",
+              "title": "Be Honest About Limits",
+              "text": [
+                "Because the assistant only handled reports, the design shows clearly when users are choosing from set paths and when they can chat freely."
               ]
             }
           ]
@@ -90,27 +104,15 @@
       ]
     },
     {
-      "heading": "Process",
+      "heading": "How I Led",
       "blocks": [
         {
           "type": "subhead",
-          "text": "Discovery"
+          "text": "Framed the Research"
         },
         {
           "type": "text",
-          "text": "I worked with the PM director and researcher to compile key questions about the clients’ use of analytics:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "How do users currently use analytics?",
-            "What drives users’ data needs?",
-            "Where are areas of friction?"
-          ]
-        },
-        {
-          "type": "text",
-          "text": "Primary research methods consisted of:"
+          "text": "With the PM director and our researcher, I shaped the questions discovery needed to answer: how clients use analytics today, what drives their data needs, and where the friction is. We ran:"
         },
         {
           "type": "list",
@@ -134,7 +136,19 @@
         },
         {
           "type": "subhead",
-          "text": "Key Insights"
+          "text": "Unblocked Access to Users"
+        },
+        {
+          "type": "text",
+          "text": "Recruiting client end users for feedback was the project’s biggest risk. I partnered with the Director of User Research and the Client Communications team to design a targeted recruitment effort, so decisions stayed grounded in real users."
+        },
+        {
+          "type": "subhead",
+          "text": "Turned Insights Into Direction"
+        },
+        {
+          "type": "text",
+          "text": "Research showed most users were tactical and lived in reports, not dashboards. That insight set the scope."
         },
         {
           "type": "cards",
@@ -183,11 +197,11 @@
         },
         {
           "type": "subhead",
-          "text": "User Flow"
+          "text": "Brought Engineering in Early"
         },
         {
           "type": "text",
-          "text": "Based on the key insights, I partnered with the engineering lead to map out the user flow for the 3 main paths:"
+          "text": "I mapped the three core paths with the engineering lead before any screens existed, so feasibility shaped the design from the start:"
         },
         {
           "type": "list",
@@ -207,15 +221,19 @@
       ]
     },
     {
-      "heading": "Design Iterations",
+      "heading": "Directing the Design",
       "blocks": [
+        {
+          "type": "text",
+          "text": "My designers explored the screens; I set the criteria each option had to meet, reviewed the work with them, and made the final calls with product and engineering. The user flows above were mine. Here’s how the key screens came together."
+        },
         {
           "type": "subhead",
           "text": "Entry Point"
         },
         {
           "type": "text",
-          "text": "Choosing the AI assistant’s entry point was crucial, as it needed to be visually prominent, while setting user expectations on the specific reporting capabilities of the chat."
+          "text": "The bar I set: prominent, and clear about what the assistant could do before anyone clicked. Of the options my designers explored, a labeled button in the navigation met both; a floating icon hid its purpose and the Reports page hid the feature."
         },
         {
           "type": "image",
@@ -230,7 +248,7 @@
         },
         {
           "type": "text",
-          "text": "The chat window needed to scale to accommodate future functionality, including dashboards, report previews, and data visualizations. In collaboration with the engineering lead, we decided to design a scalable chat window upfront, rather than redesigning it in later phases."
+          "text": "Here the call came from the roadmap. Compact and side-panel windows couldn’t hold the dashboards and data visualizations coming next, so the engineering lead and I committed to a full takeover window rather than redesigning it in a later phase."
         },
         {
           "type": "image",
@@ -245,7 +263,7 @@
         },
         {
           "type": "text",
-          "text": "Design iterations for indicating AI-generated output focused on clarity and transparency. The pattern required distinguishing AI-generated content from standard chat responses, helping users immediately recognize when content had been created or modified by AI."
+          "text": "I asked for one rule: users should never have to wonder whether the AI made something. We pushed past subtle options to a solid background with an icon and label, which set AI-generated content clearly apart from regular replies."
         },
         {
           "type": "image",
@@ -260,7 +278,7 @@
         },
         {
           "type": "text",
-          "text": "As the AI assistant had functionality limited to reports, it was important to clearly indicate when users had finite paths to choose from, and where users could chat freely."
+          "text": "I pushed the team to design for honesty: users needed to know when they were choosing from set paths and when they could ask anything, so the assistant never promised more than it could do."
         },
         {
           "type": "image",
@@ -278,15 +296,15 @@
           "type": "cards",
           "items": [
             {
-              "icon": "star",
-              "text": [
-                "AI assistant set to roll out to 350+ clients across 3 domains (Leaves, Health, Wealth)"
-              ]
-            },
-            {
               "icon": "sparkle",
               "text": [
                 "Set the foundation for AI-powered design patterns and chat voice and tone"
+              ]
+            },
+            {
+              "icon": "star",
+              "text": [
+                "Set to roll out to 350+ clients across 3 domains (Leaves, Health, Wealth)"
               ]
             },
             {
@@ -306,22 +324,18 @@
       ]
     },
     {
-      "heading": "Challenges & Learnings",
+      "heading": "What I Learned",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
               "lead": "Focus on outcomes, not features",
-              "text": "Although AI can support countless analytics processes, the team focused efforts on the priority use case of reports to deliver value where it mattered most"
+              "text": "AI can support countless analytics tasks. Saying no to most of them, and yes to reports, is what made the first release land."
             },
             {
-              "lead": "Structure vs. free-form conversation",
-              "text": "While the AI assistant supported conversational interactions, it was important to set user expectations around finite choices. Users needed to understand when they were navigating a limited set of options versus engaging in open-ended conversation with the assistant"
-            },
-            {
-              "lead": "Limited client access for user feedback",
-              "text": "The project faced challenges in recruiting client end users for feedback. I partnered with the Director of User Research and the Client Communications team to design and execute targeted recruitment efforts."
+              "lead": "Structure builds trust",
+              "text": "Open-ended chat sounds freeing, but users trusted the assistant more when it was clear about what it could and couldn’t do."
             }
           ]
         }
