@@ -1,0 +1,99 @@
+/* AI Lab page: Swiss index rows (see DESIGN.md).
+   Mint header band with the title and intro, then a white reading area with one row per entry:
+   image left, title and link sentence right, hairlines between rows. */
+
+/* header band: mint, like the homepage, so the page reads as "who Ji-Sook is" */
+.lab-head { background: var(--mint); padding: 96px 0 72px; }
+.lab-title {
+  font-size: 48px;
+  font-weight: 500;
+  font-stretch: 112%;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+}
+.lab-intro { font-size: 20px; line-height: 1.45; max-width: 40ch; margin: 0; }
+
+/* reading area: white is the work */
+.lab-body { background: var(--paper); border-top: 2px solid var(--ink); padding: 32px 0 96px; }
+.lab-list { list-style: none; margin: 0; padding: 0; }
+
+/* one row per entry. The link sentence is stretched over the whole row, so the row is clickable. */
+.lab-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0;
+}
+.lab-entry + .lab-entry { border-top: 1px solid var(--ink); }
+
+.lab-image {
+  display: block;
+  width: 100%;
+  height: auto; /* each image keeps its own shape, so nothing is cropped */
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--grey);
+}
+
+.lab-source {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+.lab-entry-title {
+  font-size: 28px;
+  font-weight: 500;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+/* the link sentence: indigo and underlined, arrow stays on the same line as the last word */
+.lab-cta {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness .2s ease;
+}
+.lab-cta-end { white-space: nowrap; }
+.lab-cta-arrow { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
+.lab-cta::after { content: ""; position: absolute; inset: 0; }
+
+/* hover and keyboard focus: thicker underline, arrow nudges right. Focus adds an indigo outline around the row. */
+.lab-entry:has(.lab-cta:hover) .lab-cta,
+.lab-cta:focus-visible { text-decoration-thickness: 2px; }
+.lab-entry:has(.lab-cta:hover) .lab-cta-arrow,
+.lab-entry:has(.lab-cta:focus-visible) .lab-cta-arrow { transform: translateX(4px); }
+.lab-cta:focus-visible { outline: none; }
+.lab-entry:has(.lab-cta:focus-visible) { outline: 3px solid var(--indigo); outline-offset: 8px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-cta, .lab-cta-arrow { transition: none; }
+  .lab-entry:has(.lab-cta:hover) .lab-cta-arrow,
+  .lab-entry:has(.lab-cta:focus-visible) .lab-cta-arrow { transform: none; }
+}
+
+@media (max-width: 1000px) {
+  .lab-entry { gap: 32px; }
+}
+
+/* phones: one column, image on top */
+@media (max-width: 700px) {
+  .lab-head { padding: 56px 0 40px; }
+  .lab-title { font-size: 32px; }
+  .lab-intro { font-size: 17px; }
+  .lab-body { padding: 8px 0 64px; }
+  .lab-entry { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
+  .lab-entry-title { font-size: 24px; margin-bottom: 12px; }
+  .lab-cta { font-size: 16px; }
+}

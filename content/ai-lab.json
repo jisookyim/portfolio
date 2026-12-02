@@ -1,0 +1,56 @@
+{
+  "title": "AI Lab",
+  "intro": "A collection of my perspectives and experiments as I explore how AI is reshaping the design practice",
+  "entries": [
+    {
+      "title": "Nivan Podcast",
+      "source": "YouTube",
+      "cta_text": "Hear my POV on AI and the design process",
+      "href": "https://www.youtube.com/watch?v=5SCX2DVEbYU",
+      "image_src": "assets/ai-lab/nivan.webp",
+      "image_alt": "Ji-Sook on a video call with podcast host Divya Pariti of Nivan",
+      "image_width": 1000,
+      "image_height": 554
+    },
+    {
+      "title": "AI-Native Design System",
+      "source": "LinkedIn post",
+      "cta_text": "Learn how I built my scented candle site with a native AI design system",
+      "href": "https://www.linkedin.com/posts/jisookyim_after-all-the-doom-and-gloom-about-ai-impacting-activity-7455971846342238208-A1Mc",
+      "image_src": "assets/ai-lab/design-system.webp",
+      "image_alt": "Waxwild candle shop landing page showing the Cotton Candy Chaos candle",
+      "image_width": 1000,
+      "image_height": 771
+    },
+    {
+      "title": "AI-Enabled Research",
+      "source": "LinkedIn post",
+      "cta_text": "Explore how synthetic users and AI agents can support user research",
+      "href": "https://www.linkedin.com/posts/jisookyim_what-if-you-could-walk-into-user-research-activity-7453853886760792064-idXP",
+      "image_src": "assets/ai-lab/research.webp",
+      "image_alt": "Onboarding Flow Findings report from a synthetic usability test with three personas",
+      "image_width": 1000,
+      "image_height": 748
+    },
+    {
+      "title": "Pieces of Travel Puzzle",
+      "source": "LinkedIn post",
+      "cta_text": "Discover how my hobby of solo traveling inspired a digital jigsaw puzzle concept",
+      "href": "https://www.linkedin.com/posts/jisookyim_most-of-my-design-work-starts-with-a-user-activity-7469402841804083200-_4EL",
+      "image_src": "assets/ai-lab/travel-puzzle.webp",
+      "image_alt": "Pieces of Travel app with scattered puzzle pieces of a mountain lake photo on a wooden table",
+      "image_width": 1000,
+      "image_height": 771
+    },
+    {
+      "title": "Vibe Drop Game",
+      "source": "LinkedIn post",
+      "cta_text": "Learn how I built a game inspired by my Swatch watch collection",
+      "href": "https://www.linkedin.com/posts/jisookyim_happy-swiss-national-day-and-what-activity-7489367643129491456-NVTW",
+      "image_src": "assets/ai-lab/vibe-drop.webp",
+      "image_alt": "Grid of illustrated Swatch watches collected in the Vibe Drop game, some marked rare",
+      "image_width": 1000,
+      "image_height": 771
+    }
+  ]
+}

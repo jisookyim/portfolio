@@ -1,0 +1,44 @@
+<!-- AI Lab page template. Do not edit ai-lab/index.html; edit this file or content/ai-lab.json, then run: node scripts/build-site.mjs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | Ji-Sook Yim</title>
+<meta name="description" content="{{intro}}">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/site.css">
+<link rel="stylesheet" href="../components/theme-departure-board.css">
+<link rel="stylesheet" href="../components/ai-lab.css">
+</head>
+<body class="lab-page">
+
+{{site_header}}
+
+<main>
+
+  <div class="lab-head">
+    <div class="page-width">
+      <h1 class="lab-title">{{title}}</h1>
+      <p class="lab-intro">{{intro}}</p>
+    </div>
+  </div>
+
+  <div class="lab-body">
+    <div class="page-width">
+      <ul class="lab-list">
+{{entries}}
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+{{site_footer}}
+
+</body>
+</html>

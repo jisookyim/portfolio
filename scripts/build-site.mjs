@@ -289,4 +289,38 @@ ${s.blocks.map((b) => renderBlock(b, file)).join("\n")}
   fs.writeFileSync(path.join(outDir, "index.html"), fingerprint(html));
 }
 
-console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s)`);
+// --- AI Lab page ---
+// content/ai-lab.json becomes /ai-lab/index.html using templates/ai-lab.html.
+// Each entry is one row: image, source label, title, and a link sentence stretched over the row.
+const labTemplate = stripComment(read("templates/ai-lab.html"));
+const lab = JSON.parse(read("content/ai-lab.json"));
+const labEntries = lab.entries.map((e, n) => {
+  for (const key of ["title", "source", "cta_text", "href", "image_src", "image_alt"]) {
+    if (!e[key]) throw new Error(`content/ai-lab.json: entry ${n + 1} missing "${key}"`);
+  }
+  const text = escapeHtml(e.cta_text.trim());
+  const cut = text.lastIndexOf(" ");
+  return `        <li class="lab-entry">
+          <img class="lab-image" src="../${escapeHtml(e.image_src)}" alt="${escapeHtml(e.image_alt)}" width="${Number(e.image_width) || 1000}" height="${Number(e.image_height) || 750}" loading="${n < 2 ? "eager" : "lazy"}">
+          <div class="lab-text">
+            <p class="lab-source">${escapeHtml(e.source)}</p>
+            <h2 class="lab-entry-title">${escapeHtml(e.title)}</h2>
+            <a class="lab-cta" href="${escapeHtml(e.href)}">${text.slice(0, cut + 1)}<span class="lab-cta-end">${text.slice(cut + 1)}<span class="lab-cta-arrow" aria-hidden="true">→</span></span><span class="sr-only"> (${escapeHtml(e.source)})</span></a>
+          </div>
+        </li>`;
+});
+const labValues = {
+  title: escapeHtml(lab.title),
+  intro: escapeHtml(lab.intro),
+  entries: labEntries.join("\n"),
+  site_header: withRoot(siteHeader, "../"),
+  site_footer: withRoot(siteFooter, "../"),
+};
+const labHtml = labTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (!(key in labValues)) throw new Error(`templates/ai-lab.html: unknown placeholder "${key}"`);
+  return labValues[key];
+});
+fs.mkdirSync(path.join(root, "ai-lab"), { recursive: true });
+fs.writeFileSync(path.join(root, "ai-lab/index.html"), fingerprint(labHtml));
+
+console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s), AI Lab with ${labEntries.length} entr${labEntries.length === 1 ? "y" : "ies"}`);

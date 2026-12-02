@@ -17,7 +17,8 @@ This repository holds the portfolio website for Ji-Sook Yim (Product & UX Design
 - `content/homepage.md`: homepage text.
 - `content/case-study-pages/`: one JSON file per case study page (summary, details, sections made of reusable blocks). Each builds to `/<file-name>/index.html`; do not hand-edit those generated pages.
 - `components/site-header.html` and `site-footer.html`: the nav and footer shared by every page.
-- `scripts/build-site.mjs`: builds the homepage and case study pages.
+- `content/ai-lab.json`: the AI Lab page (title, intro, and one entry per experiment: title, source, cta_text, href, image). Builds to `/ai-lab/index.html` with `templates/ai-lab.html` and `components/ai-lab.css`; images live in `assets/ai-lab/`.
+- `scripts/build-site.mjs`: builds the homepage, case study pages and the AI Lab page.
 - `DESIGN.md`: the visual system.
 
 ## Components (required)
@@ -27,6 +28,7 @@ This repository holds the portfolio website for Ji-Sook Yim (Product & UX Design
 - To add or change a recommendation, edit or add a file in `content/recommendations/`, then rebuild. To change how every recommendation card looks, edit `components/recommendation.css` or `.html`. Without a photo, the card shows the person's initials.
 - To change the homepage layout, edit `templates/index.html`, then rebuild.
 - Case study pages use `templates/case-study.html` and `components/case-study.css`. To add one, create `content/case-study-pages/<url-slug>.json` (its `card` points to the homepage card file), set that card's `cta_href` to `<url-slug>/`, then rebuild. Keep the wording from Ji-Sook's current site unless asked to change it.
+- To add or change an AI Lab entry, edit `content/ai-lab.json` (entries show in list order), then rebuild.
 
 ## Rules
 - Reuse shared components and styles instead of one-off styling.
