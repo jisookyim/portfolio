@@ -77,16 +77,23 @@
   background: var(--deck);
   border-right: 2px solid var(--ink);
 }
-.pc-picture > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* portrait postcard: a tall photo sets the picture side's width (the card is 2:1, so width = ratio / 2),
-   the photo fills it exactly, and the writing side takes the extra room with slightly larger handwriting */
-.pc-postcard.is-portrait { grid-template-columns: calc(100% * var(--photo-ratio) / 2) minmax(0, 1fr); }
-.pc-postcard.is-portrait .pc-picture > img { object-fit: cover; }
-.pc-postcard.is-portrait .pc-note { font-size: 34px; }
-.pc-postcard.is-portrait .pc-place { font-size: 28px; }
+.pc-picture > img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* every postcard keeps the same layout. The whole photo always shows (no crop); any space around a
+   tall or narrow photo is filled with a soft, light blur of the same photo, never a flat color. */
+.pc-picture.has-photo { overflow: hidden; background: var(--paper); }
+.pc-picture.has-photo::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: var(--photo) center / cover no-repeat;
+  filter: blur(28px) saturate(1.1);
+  opacity: .9;
+}
 
 /* piano: the video only loads after pressing play, then fills the whole card */
 .pc-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+/* before playing, the video poster fills the whole picture side; once playing, the card goes full width at 16:9 */
+.pc-postcard:not(.is-playing) .pc-video-box { height: 100%; aspect-ratio: auto; }
 .pc-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer; }
 .pc-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pc-play-icon {
@@ -233,10 +240,6 @@
   .pc-nav { gap: 6px; }
   .pc-postcard { display: flex; flex-direction: column; aspect-ratio: auto; }
   .pc-picture { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 2px solid var(--ink); }
-  /* phones: tall photos get a taller picture area, with a slight crop at the top and bottom */
-  .pc-postcard.is-portrait .pc-picture { aspect-ratio: 4 / 5; }
-  .pc-postcard.is-portrait .pc-note { font-size: 24px; }
-  .pc-postcard.is-portrait .pc-place { font-size: 22px; }
   .pc-postcard.is-playing .pc-picture { aspect-ratio: 16 / 9; border-bottom: 0; }
   .pc-back { min-height: 136px; padding: 12px 84px 12px 12px; }
   .pc-note { font-size: 24px; }

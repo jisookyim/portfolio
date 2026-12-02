@@ -102,14 +102,10 @@
       var img = el("img");
       img.src = item.src;
       img.alt = item.alt;
-      // tall photos get a portrait postcard: the picture side narrows to the photo's shape
-      var fitShape = function () {
-        if (!img.naturalWidth) return;
-        var ratio = img.naturalWidth / img.naturalHeight;
-        postcard.classList.toggle("is-portrait", ratio < 1);
-        postcard.style.setProperty("--photo-ratio", ratio.toFixed(4));
-      };
-      if (img.complete) fitShape(); else img.addEventListener("load", fitShape, { once: true });
+      // the whole photo always shows; a soft blur of the same photo fills any space around it
+      picture.classList.add("has-photo");
+      // full address, because a url() inside a CSS variable is read relative to the stylesheet's folder
+      picture.style.setProperty("--photo", 'url("' + new URL(item.src, document.baseURI).href + '")');
       picture.append(img);
     }
     var back = el("figcaption", "pc-back");
