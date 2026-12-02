@@ -29,6 +29,11 @@ const passport = stripComment(read("components/passport.html"));
 const siteHeader = stripComment(read("components/site-header.html")).trim();
 const siteFooter = stripComment(read("components/site-footer.html")).trim();
 const withRoot = (html, rootPath) => html.replaceAll("{{root}}", rootPath);
+// The header for one page: root path filled in, and that page's nav link marked as the current page.
+const headerFor = (rootPath, current) => {
+  const html = withRoot(siteHeader, rootPath);
+  return current ? html.replace(`data-nav="${current}"`, `data-nav="${current}" aria-current="page"`) : html;
+};
 
 // Add a content fingerprint to CSS and JS links so browsers never show a stale copy after a change.
 const fingerprint = (html) =>
@@ -130,7 +135,7 @@ const stampData = JSON.stringify(stamps).replace(/</g, "\\u003c");
 
 // --- assemble ---
 const home = homeTemplate
-  .replace("{{site_header}}", () => withRoot(siteHeader, ""))
+  .replace("{{site_header}}", () => headerFor(""))
   .replace("{{site_footer}}", () => withRoot(siteFooter, ""))
   .replace("{{stamp_data}}", () => stampData)
   .replace("{{passport}}", passport)
@@ -185,7 +190,7 @@ const responsive = (src, width, sizes) => {
   if (!fs.existsSync(path.join(root, small))) return "";
   return ` srcset="${assetPath(small)} 1100w, ${assetPath(src)} ${width}w" sizes="${sizes}"`;
 };
-const columnSizes = "(max-width: 800px) calc(100vw - 72px), min(calc(100vw - 272px), 1056px)";
+const columnSizes = "(max-width: 800px) calc(100vw - 72px), min(calc(100vw - 272px), 848px)";
 
 const blockRenderers = {
   text: (b) => `<p>${escapeHtml(b.text)}</p>`,
@@ -196,7 +201,7 @@ const blockRenderers = {
   // Two images side by side on one plate.
   gallery: (b) =>
     `<figure class="cs-media cs-gallery cs-wide"${b.columns ? ` style="--cols: ${b.columns.split(" ").map((c) => `minmax(0, ${c})`).join(" ")}"` : ""}>${b.items
-      .map((i) => `<img src="${assetPath(i.src)}"${responsive(i.src, i.width, "(max-width: 600px) calc(100vw - 56px), min(calc(50vw - 150px), 520px)")} alt="${escapeHtml(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy">`)
+      .map((i) => `<img src="${assetPath(i.src)}"${responsive(i.src, i.width, "(max-width: 600px) calc(100vw - 56px), min(calc(50vw - 150px), 416px)")} alt="${escapeHtml(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy">`)
       .join("")}</figure>`,
   // A video with no src yet shows its poster and a visible note.
   video: (b) =>
@@ -269,7 +274,7 @@ ${s.blocks.map((b) => renderBlock(b, file)).join("\n")}
     to: escapeHtml(card.to),
     cover_src: escapeHtml(page.cover_src || card.image_src),
     cover_class: page.cover_cutout ? " cs-cover--cutout" : "",
-    cover_srcset: responsive(page.cover_src || card.image_src, page.cover_width, page.cover_cutout ? "min(calc(100vw - 48px), 1120px)" : "min(calc(100vw - 48px), 1312px)"),
+    cover_srcset: responsive(page.cover_src || card.image_src, page.cover_width, page.cover_cutout ? "min(calc(100vw - 48px), 1072px)" : "min(calc(100vw - 48px), 1072px)"),
     summary: escapeHtml(page.summary),
     cover_alt: escapeHtml(page.cover_alt),
     cover_width: page.cover_width,
@@ -277,7 +282,7 @@ ${s.blocks.map((b) => renderBlock(b, file)).join("\n")}
     route: routeColors[cardIndex % routeColors.length],
     details,
     sections,
-    site_header: withRoot(siteHeader, "../"),
+    site_header: headerFor("../"),
     site_footer: withRoot(siteFooter, "../"),
   };
   const html = caseTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -372,7 +377,7 @@ const labValues = {
   stamp_middle: escapeHtml((lab.stamp.middle ?? "").toUpperCase()),
   stamp_bottom: escapeHtml((lab.stamp.bottom ?? "").toUpperCase()),
   entries: labEntries.join("\n\n"),
-  site_header: withRoot(siteHeader, "../"),
+  site_header: headerFor("../", "ai-lab"),
   site_footer: withRoot(siteFooter, "../"),
 };
 const labHtml = labTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {

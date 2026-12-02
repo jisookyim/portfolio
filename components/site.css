@@ -56,6 +56,8 @@ a { text-decoration-skip-ink: none; }
 .site-mark { display: block; flex: none; width: 32px; height: 32px; border-radius: 50%; }
 .site-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .site-nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; }
+/* the current page's link: a 2px ink underline (nav stays neutral, no color). Screen readers hear "current page". */
+.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* intro */
 .intro { padding: 72px 0 56px; max-width: 760px; }
