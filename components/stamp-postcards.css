@@ -78,6 +78,12 @@
   border-right: 2px solid var(--ink);
 }
 .pc-picture > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* portrait postcard: a tall photo sets the picture side's width (the card is 2:1, so width = ratio / 2),
+   the photo fills it exactly, and the writing side takes the extra room with slightly larger handwriting */
+.pc-postcard.is-portrait { grid-template-columns: calc(100% * var(--photo-ratio) / 2) minmax(0, 1fr); }
+.pc-postcard.is-portrait .pc-picture > img { object-fit: cover; }
+.pc-postcard.is-portrait .pc-note { font-size: 34px; }
+.pc-postcard.is-portrait .pc-place { font-size: 28px; }
 
 /* piano: the video only loads after pressing play, then fills the whole card */
 .pc-video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
@@ -227,6 +233,10 @@
   .pc-nav { gap: 6px; }
   .pc-postcard { display: flex; flex-direction: column; aspect-ratio: auto; }
   .pc-picture { aspect-ratio: 4 / 3; border-right: 0; border-bottom: 2px solid var(--ink); }
+  /* phones: tall photos get a taller picture area, with a slight crop at the top and bottom */
+  .pc-postcard.is-portrait .pc-picture { aspect-ratio: 4 / 5; }
+  .pc-postcard.is-portrait .pc-note { font-size: 24px; }
+  .pc-postcard.is-portrait .pc-place { font-size: 22px; }
   .pc-postcard.is-playing .pc-picture { aspect-ratio: 16 / 9; border-bottom: 0; }
   .pc-back { min-height: 136px; padding: 12px 84px 12px 12px; }
   .pc-note { font-size: 24px; }
@@ -255,3 +265,9 @@
   .pc-overlay, .pc-pop { animation: none; }
   .pc-card.leaving-next, .pc-card.leaving-prev { opacity: 1; transform: none; }
 }
+
+/* corners and elevation follow DESIGN.md: the popup is a main object (14px corners, 3px solid shadow),
+   the postcard inside is an image plate (8px), and buttons match (8px). The perforated stamp keeps its edge. */
+.pc-pop { border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.pc-postcard { border-radius: 8px; overflow: hidden; }
+.pc-btn { border-radius: 8px; }

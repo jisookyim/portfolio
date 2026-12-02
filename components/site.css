@@ -46,6 +46,8 @@ html { scroll-padding-top: 88px; }
 }
 /* every header link has a 32px-tall tap target */
 .site-name, .site-nav a { display: inline-flex; align-items: center; min-height: 32px; }
+/* underlines run continuously under descenders (p, y, g) instead of breaking around them */
+a { text-decoration-skip-ink: none; }
 .site-name { gap: 10px; font-weight: 800; color: var(--ink); text-decoration: none; font-size: 18px; }
 .site-mark { display: block; flex: none; width: 32px; height: 32px; border-radius: 50%; }
 .site-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
@@ -123,11 +125,12 @@ h2 {
 }
 .testimonials + .testimonials { margin-top: 96px; }
 
-/* mentee reviews: ADPList embed (temporary). Frame follows DESIGN.md: square, 2px black border, no shadow. */
+/* mentee reviews: ADPList embed (temporary). Frame follows DESIGN.md: 12px corners, 2px black border, no shadow. */
 .adplist-frame {
   width: 100%;
   height: 560px;
   border: 2px solid var(--ink);
+  border-radius: 12px;
   background: var(--paper);
   overflow: hidden;
 }

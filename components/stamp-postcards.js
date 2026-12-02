@@ -102,6 +102,14 @@
       var img = el("img");
       img.src = item.src;
       img.alt = item.alt;
+      // tall photos get a portrait postcard: the picture side narrows to the photo's shape
+      var fitShape = function () {
+        if (!img.naturalWidth) return;
+        var ratio = img.naturalWidth / img.naturalHeight;
+        postcard.classList.toggle("is-portrait", ratio < 1);
+        postcard.style.setProperty("--photo-ratio", ratio.toFixed(4));
+      };
+      if (img.complete) fitShape(); else img.addEventListener("load", fitShape, { once: true });
       picture.append(img);
     }
     var back = el("figcaption", "pc-back");

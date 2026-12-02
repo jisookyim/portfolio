@@ -2,10 +2,10 @@
 :root { --ink:#111111; --paper:#FFFFFF; --muted:#5C5C5C; --red:#E30613; }
   .passport, .passport * { box-sizing: border-box; }
   /* the passport is the whole hero */
-  .passport { border: 2px solid var(--ink); background: var(--paper); }
+  .passport { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); background: var(--paper); }
   .pp-head { background: var(--red); color:#fff; padding: 12px 22px; display:flex; justify-content:space-between; font-size: 12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
   .pp-top { display:grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 22px; align-items: start; }
-  .photo { width: 180px; aspect-ratio: 3 / 4; object-fit: cover; display:block; padding: 0; }
+  .photo { width: 180px; aspect-ratio: 3 / 4; object-fit: cover; display:block; padding: 0; border-radius: 6px; }
   .name { font-size: clamp(32px, 4vw, 48px); font-weight: 500; font-stretch: 112%; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 10px; }
   .role { font-size: 18px; font-weight: 600; margin: 0 0 14px; }
   .spec { font-size: 15px; font-weight: 600; margin: 0; }
