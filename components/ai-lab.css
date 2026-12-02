@@ -1,0 +1,173 @@
+/* AI Lab page: field notebook (see DESIGN.md).
+   A wide torn title page with a taped arrival card and entry stamp, then one torn notebook page per entry.
+   Torn page edges and tape tears are drawn at build time (scripts/build-site.mjs) as --torn and --tear,
+   so every page and strip tears differently but looks the same on every visit. */
+
+.lab { max-width:1120px; margin:0 auto; padding:64px 24px 96px; }
+
+/* ---------- paper ---------- */
+/* each sheet sits at its own slight angle and lifts a little off the mint: a solid, unblurred shadow
+   that follows the torn edge. A quieter cousin of the boarding pass shadow (3px solid ink). */
+.lab-sheet { position:relative; transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(3px 4px 0 rgba(17, 17, 17, .16)); }
+.lab-paper {
+  position:relative;
+  height:100%;
+  background-color:#FFFEFA;
+  background-image:
+    linear-gradient(rgba(47, 47, 133, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 47, 133, .09) 1px, transparent 1px);
+  background-size:24px 24px;
+  background-position:-1px 14px;
+  padding:52px 36px 40px;
+  clip-path:var(--torn);
+}
+/* binding holes left behind when the page was ripped out of a spiral notebook */
+.lab-paper::before {
+  content:"";
+  position:absolute;
+  left:28px; right:28px; top:14px; height:14px;
+  background:radial-gradient(circle at 7px 7px, var(--page) 0 6px, transparent 6.5px) 0 0 / 30px 14px repeat-x;
+}
+
+/* washi tape: see-through, faint fibers and sheen, torn ends */
+.lab-tape {
+  position:absolute;
+  z-index:2;
+  height:28px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .35) 0, rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, .05) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .12) 0 1px, transparent 1px 4px),
+    var(--c);
+  opacity:.72;
+  mix-blend-mode:multiply;
+  clip-path:var(--tear);
+}
+
+/* handwriting (Caveat) only in small labels, never next to a link */
+.lab-hand { margin:0; font-family:Caveat, cursive; font-weight:700; font-size:26px; line-height:1; color:var(--indigo); }
+
+/* ---------- title page ---------- */
+.lab-title-sheet { margin:0 0 56px; --tilt:-.4deg; }
+.lab-title-sheet .lab-paper { padding:96px 48px 56px; min-height:320px; }
+.lab-title-body { position:relative; z-index:1; max-width:62%; }
+.lab-title {
+  font-size:56px;
+  font-weight:500;
+  font-stretch:112%;
+  line-height:1.08;
+  letter-spacing:-.025em;
+  margin:0 0 16px;
+}
+.lab-intro { font-size:20px; line-height:1.45; margin:0; }
+
+/* decoration: an arrival card taped down, with an entry stamp inked over its corner */
+.lab-deco { position:absolute; right:40px; top:84px; bottom:28px; width:38%; pointer-events:none; }
+.lab-card {
+  position:absolute;
+  right:14%; top:8%;
+  width:250px;
+  padding:14px 18px 16px;
+  background:var(--paper);
+  box-shadow:0 1px 0 rgba(0, 0, 0, .2), 0 0 0 1px rgba(0, 0, 0, .08);
+  transform:rotate(3deg);
+  font-size:12px;
+}
+.lab-card-head {
+  display:flex; justify-content:space-between;
+  margin:0 0 10px; padding-bottom:6px;
+  border-bottom:2px solid var(--ink);
+  font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+}
+.lab-card dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 12px; }
+.lab-card dt { align-self:end; font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.lab-card dd { margin:0; font-family:Caveat, cursive; font-weight:700; font-size:20px; line-height:1; color:var(--indigo); border-bottom:1px solid rgba(0, 0, 0, .2); }
+.lab-deco .lab-tape:nth-of-type(1) { --c:var(--coral); right:calc(14% + 196px); top:2%; transform:rotate(-30deg); }
+.lab-deco .lab-tape:nth-of-type(2) { --c:var(--periwinkle); right:calc(14% - 30px); top:calc(8% - 4px); transform:rotate(34deg); }
+.lab-stamp {
+  position:absolute; z-index:3;
+  right:calc(14% - 52px); top:calc(8% + 92px);
+  width:150px;
+  overflow:visible;
+  transform:rotate(-12deg);
+  opacity:.72;
+  --stamp-ink:var(--ink-magenta);
+}
+.lab-stamp rect, .lab-stamp line { fill:none; stroke:var(--stamp-ink); }
+.lab-stamp text { fill:var(--stamp-ink); font-family:Archivo, Helvetica, Arial, sans-serif; font-weight:800; letter-spacing:.12em; }
+
+/* ---------- notes ---------- */
+.lab-notes { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:56px 48px; }
+/* pages in a row share one height: the photo centers in the free space, title and link sit at the bottom */
+.lab-note { display:flex; }
+.lab-note .lab-paper { flex:1; display:flex; flex-direction:column; }
+
+.lab-note-head { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 34px; }
+.lab-type { font-size:22px; color:var(--muted); }
+
+.lab-photo { position:relative; margin:auto 6px; transform:rotate(var(--photo-tilt, -1.5deg)); }
+.lab-photo img { display:block; width:100%; height:auto; border:6px solid var(--paper); box-shadow:0 0 0 1px rgba(0, 0, 0, .22); }
+
+.lab-note-title {
+  font-size:26px;
+  font-weight:500;
+  font-stretch:112%;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin:26px 0 10px;
+}
+.lab-note p { margin:0; }
+
+/* the link sentence: indigo, underlined, stretched over the whole page so the page is clickable.
+   Every link leaves the site and opens in a new tab, so it ends in an external link icon instead of →. */
+.lab-cta { color:var(--indigo); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; transition:text-decoration-thickness .2s ease; }
+.lab-cta-end { white-space:nowrap; }
+.lab-cta-icon { display:inline-block; width:.85em; height:.85em; margin-left:5px; vertical-align:-.05em; transition:transform .2s ease; }
+.lab-cta::after { content:""; position:absolute; inset:0; z-index:3; }
+.lab-note:has(.lab-cta:hover) .lab-cta, .lab-cta:focus-visible { text-decoration-thickness:2px; }
+.lab-note:has(.lab-cta:hover) .lab-cta-icon, .lab-note:has(.lab-cta:focus-visible) .lab-cta-icon { transform:translate(2px, -2px); }
+.lab-cta:focus-visible { outline:none; }
+.lab-note:has(.lab-cta:focus-visible) { outline:3px solid var(--indigo); outline-offset:6px; }
+
+/* each page gets its own route color, tilt, photo angle and tape placement (repeats every 5) */
+.lab-note:nth-child(5n+1) { --c:var(--coral);         --tilt:-.8deg; --photo-tilt:-2deg; }
+.lab-note:nth-child(5n+2) { --c:var(--signal-yellow); --tilt:1deg;   --photo-tilt:2.5deg; }
+.lab-note:nth-child(5n+3) { --c:var(--pink);          --tilt:.5deg;  --photo-tilt:-.8deg; }
+.lab-note:nth-child(5n+4) { --c:var(--periwinkle);    --tilt:-1.2deg; --photo-tilt:3deg; }
+.lab-note:nth-child(5n+5) { --c:var(--lime);          --tilt:.7deg;  --photo-tilt:-3deg; }
+.lab-note:nth-child(5n+1) .lab-tape:nth-of-type(1) { left:-18px; top:-10px; transform:rotate(-32deg); }
+.lab-note:nth-child(5n+1) .lab-tape:nth-of-type(2) { right:-16px; bottom:-8px; transform:rotate(-28deg); }
+.lab-note:nth-child(5n+2) .lab-tape:nth-of-type(1) { left:50%; top:-14px; margin-left:-44px; transform:rotate(3deg); }
+.lab-note:nth-child(5n+2) .lab-tape:nth-of-type(2) { right:-18px; bottom:-10px; transform:rotate(-38deg); }
+.lab-note:nth-child(5n+3) .lab-tape:nth-of-type(1) { left:-14px; top:-8px; transform:rotate(-40deg); }
+.lab-note:nth-child(5n+3) .lab-tape:nth-of-type(2) { right:-14px; top:-8px; transform:rotate(38deg); }
+.lab-note:nth-child(5n+4) .lab-tape:nth-of-type(1) { right:-20px; top:-6px; transform:rotate(45deg); }
+.lab-note:nth-child(5n+4) .lab-tape:nth-of-type(2) { left:-20px; bottom:-6px; transform:rotate(42deg); }
+.lab-note:nth-child(5n+5) .lab-tape:nth-of-type(1) { left:18%; top:-13px; transform:rotate(-6deg); }
+.lab-note:nth-child(5n+5) .lab-tape:nth-of-type(2) { right:12%; bottom:-12px; transform:rotate(8deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-cta, .lab-cta-icon { transition:none; }
+  .lab-note:has(.lab-cta:hover) .lab-cta-icon, .lab-note:has(.lab-cta:focus-visible) .lab-cta-icon { transform:none; }
+}
+
+/* narrower screens: one column; the arrival card moves below the title instead of disappearing */
+@media (max-width:860px) {
+  .lab-notes { grid-template-columns:1fr; }
+  .lab-title-body { max-width:none; }
+  .lab-deco { position:relative; right:auto; top:auto; bottom:auto; width:100%; max-width:420px; height:220px; margin:32px 0 0 auto; }
+  .lab-card { right:12%; }
+}
+
+/* phones */
+@media (max-width:600px) {
+  .lab { padding:40px 20px 64px; }
+  .lab-title-sheet { margin-bottom:40px; }
+  .lab-title-sheet .lab-paper { padding:72px 28px 40px; min-height:0; }
+  .lab-title { font-size:32px; }
+  .lab-intro { font-size:17px; }
+  .lab-notes { gap:40px; }
+  .lab-paper { padding:48px 24px 32px; }
+  .lab-note-title { font-size:24px; }
+  .lab-cta { font-size:16px; }
+}
+@media (max-width:420px) { .lab-deco { display:none; } }

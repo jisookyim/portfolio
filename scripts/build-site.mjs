@@ -289,4 +289,97 @@ ${s.blocks.map((b) => renderBlock(b, file)).join("\n")}
   fs.writeFileSync(path.join(outDir, "index.html"), fingerprint(html));
 }
 
-console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s)`);
+// --- AI Lab page ---
+// content/ai-lab.json becomes /ai-lab/index.html using templates/ai-lab.html and components/ai-lab.css.
+// The page is a field notebook: a wide torn title page, then one torn notebook page per entry.
+// Torn page outlines and tape tears are drawn here (seeded), so each one differs but never changes between builds.
+const labTemplate = stripComment(read("templates/ai-lab.html"));
+const lab = JSON.parse(read("content/ai-lab.json"));
+const seeded = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ragged top (ripped from the binding), gently uneven sides and bottom
+const tornOutline = (i) => {
+  const r = seeded(i * 977 + 31);
+  const pts = [];
+  for (let x = 0; x <= 100; x += 1.6 + r() * 2.4) pts.push(`${Math.min(x, 100).toFixed(2)}% ${(r() * 9).toFixed(1)}px`);
+  pts.push("100% 6px");
+  for (let y = 8; y <= 96; y += 8 + r() * 10) pts.push(`calc(100% - ${(r() * 2.5).toFixed(1)}px) ${y.toFixed(1)}%`);
+  for (let x = 100; x >= 0; x -= 4 + r() * 6) pts.push(`${Math.max(x, 0).toFixed(2)}% calc(100% - ${(r() * 3.5).toFixed(1)}px)`);
+  for (let y = 96; y >= 8; y -= 8 + r() * 10) pts.push(`${(r() * 2.5).toFixed(1)}px ${y.toFixed(1)}%`);
+  return ` style="--torn: polygon(${pts.join(", ")})"`;
+};
+
+// straight long edges, ragged torn ends, a slightly different length per strip
+let tapeCount = 0;
+const tape = () => {
+  const r = seeded(tapeCount++ * 4271 + 7);
+  const left = [], right = [];
+  for (let y = 0; y <= 100; y += 9 + r() * 10) {
+    left.push([(r() * 7).toFixed(1), Math.min(y, 100).toFixed(1)]);
+    right.push([(r() * 7).toFixed(1), Math.min(y, 100).toFixed(1)]);
+  }
+  left.push([(r() * 7).toFixed(1), "100"]);
+  right.push([(r() * 7).toFixed(1), "100"]);
+  const pts = [
+    `${left[0][0]}px 0%`,
+    `calc(100% - ${right[0][0]}px) 0%`,
+    ...right.slice(1).map(([d, y]) => `calc(100% - ${d}px) ${y}%`),
+    ...left.slice(1).reverse().map(([d, y]) => `${d}px ${y}%`),
+  ];
+  const width = 80 + Math.round(r() * 30);
+  return `<span class="lab-tape" aria-hidden="true" style="width: ${width}px; --tear: polygon(${pts.join(", ")})"></span>`;
+};
+
+for (const key of ["title", "intro", "arrival_card", "stamp", "entries"]) {
+  if (!lab[key]) throw new Error(`content/ai-lab.json: missing "${key}"`);
+}
+const titleTorn = tornOutline(0);
+const titleTapes = `${tape()}\n        ${tape()}`;
+
+// External link icon: Material Icons "open_in_new" (Apache 2.0). Every AI Lab link leaves the site and opens in a new tab.
+const externalIcon = `<svg class="lab-cta-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>`;
+
+const labEntries = lab.entries.map((e, n) => {
+  for (const key of ["title", "type", "source", "cta_text", "href", "image_src", "image_alt"]) {
+    if (!e[key]) throw new Error(`content/ai-lab.json: entry ${n + 1} missing "${key}"`);
+  }
+  const text = escapeHtml(e.cta_text.trim());
+  const cut = text.lastIndexOf(" ");
+  const num = String(n + 1).padStart(2, "0");
+  return `    <li class="lab-sheet lab-note">
+      <div class="lab-paper"${tornOutline(n + 1)}>
+        <div class="lab-note-head" aria-hidden="true"><p class="lab-hand">note ${num}</p><p class="lab-hand lab-type">${escapeHtml(e.type)}</p></div>
+        <div class="lab-photo">
+          ${tape()}
+          ${tape()}
+          <img src="../${escapeHtml(e.image_src)}" alt="${escapeHtml(e.image_alt)}" width="${Number(e.image_width) || 1000}" height="${Number(e.image_height) || 750}" loading="${n < 2 ? "eager" : "lazy"}">
+        </div>
+        <h2 class="lab-note-title">${escapeHtml(e.title)}</h2>
+        <p><a class="lab-cta" href="${escapeHtml(e.href)}" target="_blank" rel="noopener">${text.slice(0, cut + 1)}<span class="lab-cta-end">${text.slice(cut + 1)}${externalIcon}</span><span class="sr-only"> (${escapeHtml(e.source)}, opens in a new tab)</span></a></p>
+      </div>
+    </li>`;
+});
+
+const labValues = {
+  title: escapeHtml(lab.title),
+  intro: escapeHtml(lab.intro),
+  title_torn: titleTorn,
+  title_tapes: titleTapes,
+  card_destination: escapeHtml(lab.arrival_card.destination ?? ""),
+  card_purpose: escapeHtml(lab.arrival_card.purpose ?? ""),
+  card_stay: escapeHtml(lab.arrival_card.length_of_stay ?? ""),
+  stamp_top: escapeHtml((lab.stamp.top ?? "").toUpperCase()),
+  stamp_middle: escapeHtml((lab.stamp.middle ?? "").toUpperCase()),
+  stamp_bottom: escapeHtml((lab.stamp.bottom ?? "").toUpperCase()),
+  entries: labEntries.join("\n\n"),
+  site_header: withRoot(siteHeader, "../"),
+  site_footer: withRoot(siteFooter, "../"),
+};
+const labHtml = labTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (!(key in labValues)) throw new Error(`templates/ai-lab.html: unknown placeholder "${key}"`);
+  return labValues[key];
+});
+fs.mkdirSync(path.join(root, "ai-lab"), { recursive: true });
+fs.writeFileSync(path.join(root, "ai-lab/index.html"), fingerprint(labHtml));
+
+console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s), AI Lab with ${labEntries.length} entr${labEntries.length === 1 ? "y" : "ies"}`);
