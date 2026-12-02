@@ -27,7 +27,7 @@ body {
   padding-right: 24px;
 }
 
-/* global header: a white bar with a black rule, pinned while scrolling (no animation).
+/* global header: a white bar with a black rule, pinned while scrolling. A soft shadow fades in once the page scrolls.
    The color sections move underneath it; navigation stays neutral on every page. */
 html { scroll-padding-top: 88px; }
 .site-bar {
@@ -36,7 +36,11 @@ html { scroll-padding-top: 88px; }
   z-index: 50;
   background: var(--paper);
   border-bottom: 2px solid var(--ink);
+  transition: box-shadow .2s ease;
 }
+/* once the page scrolls, a soft shadow lifts the header over the content (the one blurred shadow on the site) */
+.site-bar.is-scrolled { box-shadow: 0 6px 16px rgba(17, 17, 17, .14); }
+@media (prefers-reduced-motion: reduce) { .site-bar { transition: none; } }
 .site-nav {
   display: flex;
   justify-content: space-between;

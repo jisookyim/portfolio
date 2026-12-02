@@ -12,3 +12,12 @@
   </nav>
 </header>
 </div>
+<script>
+  // adds the header shadow once the page scrolls
+  (() => {
+    const bar = document.querySelector(".site-bar");
+    const update = () => bar.classList.toggle("is-scrolled", window.scrollY > 4);
+    update();
+    addEventListener("scroll", update, { passive: true });
+  })();
+</script>
