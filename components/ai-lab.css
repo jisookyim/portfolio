@@ -8,7 +8,18 @@
 /* ---------- paper ---------- */
 /* each sheet sits at its own slight angle and lifts a little off the mint: a solid, unblurred shadow
    that follows the torn edge. A quieter cousin of the boarding pass shadow (3px solid ink). */
-.lab-sheet { position:relative; transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(3px 3px 0 rgba(17, 17, 17, .4)); }
+.lab-sheet { position:relative; transform:rotate(var(--tilt, 0deg)); }
+/* the shadow is a copy of the torn outline in 40% ink, sitting behind the paper and offset down-right
+   (the boarding pass offset, lighter). A real shape, not a filter, so it redraws cleanly while the page moves. */
+.lab-sheet::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:rgba(17, 17, 17, .4);
+  clip-path:var(--torn);
+  transform:translate(3px, 3px);
+}
 .lab-paper {
   position:relative;
   height:100%;
@@ -129,11 +140,9 @@
 .lab-note:has(.lab-cta:focus-visible) { outline:3px solid var(--indigo); outline-offset:6px; }
 /* hover and focus: the page straightens and lifts a little, as if picked up off the table.
    Its solid shadow grows to match; still no blur. */
-.lab-note { transition:transform .25s ease, filter .25s ease; }
-.lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) {
-  transform:translate(-2px, -3px) rotate(0deg);
-  filter:drop-shadow(5px 6px 0 rgba(17, 17, 17, .4));
-}
+.lab-note, .lab-note::before { transition:transform .25s ease; }
+.lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) { transform:translate(-2px, -3px) rotate(0deg); }
+.lab-note:has(.lab-cta:hover)::before, .lab-note:has(.lab-cta:focus-visible)::before { transform:translate(5px, 6px); }
 
 /* each page gets its own route color, tilt, photo angle and tape placement (repeats every 5) */
 .lab-note:nth-child(5n+1) { --c:var(--coral);         --tilt:-.8deg; --photo-tilt:-2deg; }
@@ -155,7 +164,9 @@
 @media (prefers-reduced-motion: reduce) {
   .lab-cta, .lab-cta-icon, .lab-note { transition:none; }
   .lab-note:has(.lab-cta:hover) .lab-cta-icon, .lab-note:has(.lab-cta:focus-visible) .lab-cta-icon { transform:none; }
-  .lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) { transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(3px 3px 0 rgba(17, 17, 17, .4)); }
+  .lab-note::before { transition:none; }
+  .lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) { transform:rotate(var(--tilt, 0deg)); }
+  .lab-note:has(.lab-cta:hover)::before, .lab-note:has(.lab-cta:focus-visible)::before { transform:translate(3px, 3px); }
 }
 
 /* narrower screens: one column; the arrival card moves below the title instead of disappearing */
