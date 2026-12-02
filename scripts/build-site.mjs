@@ -336,6 +336,9 @@ for (const key of ["title", "intro", "arrival_card", "stamp", "entries"]) {
 const titleTorn = tornOutline(0);
 const titleTapes = `${tape()}\n        ${tape()}`;
 
+// External link icon: Material Icons "open_in_new" (Apache 2.0). Every AI Lab link leaves the site and opens in a new tab.
+const externalIcon = `<svg class="lab-cta-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>`;
+
 const labEntries = lab.entries.map((e, n) => {
   for (const key of ["title", "type", "source", "cta_text", "href", "image_src", "image_alt"]) {
     if (!e[key]) throw new Error(`content/ai-lab.json: entry ${n + 1} missing "${key}"`);
@@ -352,7 +355,7 @@ const labEntries = lab.entries.map((e, n) => {
           <img src="../${escapeHtml(e.image_src)}" alt="${escapeHtml(e.image_alt)}" width="${Number(e.image_width) || 1000}" height="${Number(e.image_height) || 750}" loading="${n < 2 ? "eager" : "lazy"}">
         </div>
         <h2 class="lab-note-title">${escapeHtml(e.title)}</h2>
-        <p><a class="lab-cta" href="${escapeHtml(e.href)}">${text.slice(0, cut + 1)}<span class="lab-cta-end">${text.slice(cut + 1)}<span class="lab-cta-arrow" aria-hidden="true">→</span></span><span class="sr-only"> (${escapeHtml(e.source)})</span></a></p>
+        <p><a class="lab-cta" href="${escapeHtml(e.href)}" target="_blank" rel="noopener">${text.slice(0, cut + 1)}<span class="lab-cta-end">${text.slice(cut + 1)}${externalIcon}</span><span class="sr-only"> (${escapeHtml(e.source)}, opens in a new tab)</span></a></p>
       </div>
     </li>`;
 });
