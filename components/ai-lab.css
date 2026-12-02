@@ -127,6 +127,13 @@
 .lab-note:has(.lab-cta:hover) .lab-cta-icon, .lab-note:has(.lab-cta:focus-visible) .lab-cta-icon { transform:translate(2px, -2px); }
 .lab-cta:focus-visible { outline:none; }
 .lab-note:has(.lab-cta:focus-visible) { outline:3px solid var(--indigo); outline-offset:6px; }
+/* hover and focus: the page straightens and lifts a little, as if picked up off the table.
+   Its solid shadow grows to match; still no blur. */
+.lab-note { transition:transform .25s ease, filter .25s ease; }
+.lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) {
+  transform:translate(-2px, -3px) rotate(0deg);
+  filter:drop-shadow(6px 8px 0 rgba(17, 17, 17, .18));
+}
 
 /* each page gets its own route color, tilt, photo angle and tape placement (repeats every 5) */
 .lab-note:nth-child(5n+1) { --c:var(--coral);         --tilt:-.8deg; --photo-tilt:-2deg; }
@@ -146,8 +153,9 @@
 .lab-note:nth-child(5n+5) .lab-tape:nth-of-type(2) { right:12%; bottom:-12px; transform:rotate(8deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .lab-cta, .lab-cta-icon { transition:none; }
+  .lab-cta, .lab-cta-icon, .lab-note { transition:none; }
   .lab-note:has(.lab-cta:hover) .lab-cta-icon, .lab-note:has(.lab-cta:focus-visible) .lab-cta-icon { transform:none; }
+  .lab-note:has(.lab-cta:hover), .lab-note:has(.lab-cta:focus-visible) { transform:rotate(var(--tilt, 0deg)); filter:drop-shadow(3px 4px 0 rgba(17, 17, 17, .16)); }
 }
 
 /* narrower screens: one column; the arrival card moves below the title instead of disappearing */
