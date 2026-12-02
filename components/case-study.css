@@ -9,7 +9,8 @@
 :root { --mist: #F4F5FF; --hairline: #D6D6D6; }
 
 /* case studies use a wider page so screenshots stay legible */
-.cs-page .page-width, .cs-page .site-nav, .cs-page .footer-inner { max-width: 1360px; }
+/* case study content runs wider so screenshots stay legible; the header and footer stay 1120px like every other page */
+.cs-page .page-width { max-width: 1360px; }
 
 body.cs-page { background: var(--mist); }
 .cs-hero-band { background: var(--route); }

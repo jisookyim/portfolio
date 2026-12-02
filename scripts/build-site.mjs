@@ -29,6 +29,11 @@ const passport = stripComment(read("components/passport.html"));
 const siteHeader = stripComment(read("components/site-header.html")).trim();
 const siteFooter = stripComment(read("components/site-footer.html")).trim();
 const withRoot = (html, rootPath) => html.replaceAll("{{root}}", rootPath);
+// The header for one page: root path filled in, and that page's nav link marked as the current page.
+const headerFor = (rootPath, current) => {
+  const html = withRoot(siteHeader, rootPath);
+  return current ? html.replace(`data-nav="${current}"`, `data-nav="${current}" aria-current="page"`) : html;
+};
 
 // Add a content fingerprint to CSS and JS links so browsers never show a stale copy after a change.
 const fingerprint = (html) =>
@@ -130,7 +135,7 @@ const stampData = JSON.stringify(stamps).replace(/</g, "\\u003c");
 
 // --- assemble ---
 const home = homeTemplate
-  .replace("{{site_header}}", () => withRoot(siteHeader, ""))
+  .replace("{{site_header}}", () => headerFor(""))
   .replace("{{site_footer}}", () => withRoot(siteFooter, ""))
   .replace("{{stamp_data}}", () => stampData)
   .replace("{{passport}}", passport)
@@ -277,7 +282,7 @@ ${s.blocks.map((b) => renderBlock(b, file)).join("\n")}
     route: routeColors[cardIndex % routeColors.length],
     details,
     sections,
-    site_header: withRoot(siteHeader, "../"),
+    site_header: headerFor("../"),
     site_footer: withRoot(siteFooter, "../"),
   };
   const html = caseTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -372,7 +377,7 @@ const labValues = {
   stamp_middle: escapeHtml((lab.stamp.middle ?? "").toUpperCase()),
   stamp_bottom: escapeHtml((lab.stamp.bottom ?? "").toUpperCase()),
   entries: labEntries.join("\n\n"),
-  site_header: withRoot(siteHeader, "../"),
+  site_header: headerFor("../", "ai-lab"),
   site_footer: withRoot(siteFooter, "../"),
 };
 const labHtml = labTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
