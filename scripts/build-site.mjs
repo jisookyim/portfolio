@@ -346,8 +346,8 @@ const labEntries = lab.entries.map((e, n) => {
   const text = escapeHtml(e.cta_text.trim());
   const cut = text.lastIndexOf(" ");
   const num = String(n + 1).padStart(2, "0");
-  return `    <li class="lab-sheet lab-note">
-      <div class="lab-paper"${tornOutline(n + 1)}>
+  return `    <li class="lab-sheet lab-note"${tornOutline(n + 1)}>
+      <div class="lab-paper">
         <div class="lab-note-head" aria-hidden="true"><p class="lab-hand">note ${num}</p><p class="lab-hand lab-type">${escapeHtml(e.type)}</p></div>
         <div class="lab-photo">
           ${tape()}
