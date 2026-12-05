@@ -2,7 +2,7 @@
 :root { --ink:#111111; --paper:#FFFFFF; --muted:#5C5C5C; --red:#E30613; }
   .passport, .passport * { box-sizing: border-box; }
   /* the passport is the whole hero */
-  .passport { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); background: var(--paper); }
+  .passport { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); background: var(--paper); }
   .pp-head { background: var(--red); color:#fff; padding: 12px 22px; display:flex; justify-content:space-between; font-size: 12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
   .pp-top { display:grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 22px; align-items: start; }
   .photo { width: 180px; aspect-ratio: 3 / 4; object-fit: cover; display:block; padding: 0; border-radius: 6px; }
@@ -35,8 +35,8 @@
   }
 
   /* the passport closes its own edge; the first heading below it drops its top rule */
-  .passport { margin-bottom: 56px; }
-  .passport + .projects h2 { border-top: none; padding-top: 0; }
+  .pp-stage { position: relative; margin-bottom: 56px; }
+  .pp-stage + .projects h2 { border-top: none; padding-top: 0; }
 
   /* --- data page details: what makes it read as a passport --- */
   /* faint guilloche pattern behind the page, like the security print on a real passport.
@@ -189,8 +189,213 @@
   }
 
 /* space between the header bar and the passport */
-.page-width > .passport:first-child { margin-top: 40px; }
-@media (max-width: 600px) { .page-width > .passport:first-child { margin-top: 24px; } }
+.page-width > .pp-stage:first-child { margin-top: 40px; }
+@media (max-width: 600px) { .page-width > .pp-stage:first-child { margin-top: 24px; } }
 
 /* smallest phones: keep the full second line visible */
 @media (max-width: 360px) { .mrz { font-size: 10px; } }
+
+/* --- Closed passport, first visit only ---
+   A tiny script in the page head adds .pp-intro to <html> (skipped for reduced motion, repeat visits
+   in the same session, and links further down the page). passport-intro.js then runs:
+   1. arrive: a passport-sized booklet settles in at the top of the hero, and holds;
+   2. .pp-opening: the cover opens like a book (spine on the left). The photo page is printed
+      sideways, as on a real passport;
+   3. .pp-turned: the open passport turns a quarter clockwise so the photo page reads landscape,
+      with the inside cover above it;
+   4. .pp-expanding: the real passport takes the photo page's place and the whole scene zooms in,
+      like a camera, until it lands on the static passport (the inside cover flies up out of view).
+   Click the booklet to open it now; scroll or any key skips to the end. */
+.pp-closed { display: none; }
+/* the camera: a full-size layer holding the booklet, so the booklet can zoom in step with the real page */
+html.pp-intro .pp-camera { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+html.pp-intro .pp-camera .pp-closed { pointer-events: auto; }
+/* during the zoom the real page sits above the booklet; the zoomed booklet never adds a sideways scroll
+   (clip, unlike hidden, keeps the sticky header working) */
+html.pp-expanding .pp-book { position: relative; z-index: 6; }
+html.pp-expanding, html.pp-expanding body { overflow-x: clip; }
+html.pp-intro:not(.pp-expanding) .pp-book { opacity: 0; }
+html.pp-intro .pp-closed {
+  --bw: clamp(220px, 23vw, 280px);       /* booklet width */
+  --bh: calc(var(--bw) * 125 / 88);      /* a real passport's proportions */
+  display: block;
+  position: absolute;
+  z-index: 5;
+  top: clamp(16px, 5vh, 56px);
+  left: 50%;
+  width: var(--bw);
+  height: var(--bh);
+  transform: translateX(-50%) translateY(0) rotate(0deg);
+  perspective: 1600px;
+  cursor: pointer;
+  animation: pp-arrive .6s cubic-bezier(.2, .7, .3, 1) backwards; /* backwards, not both: a held end state would block the fade-out */
+  transition: transform .65s cubic-bezier(.5, 0, .25, 1), opacity .35s ease;
+}
+/* open: the spread (inside cover + page) shifts over so it stays centered */
+html.pp-opening .pp-closed {
+  transform: translateX(0) translateY(0) rotate(0deg);
+  transition: transform 1.1s cubic-bezier(.6, 0, .25, 1), opacity .35s ease;
+}
+/* turned: a quarter clockwise around the photo page, which moves back to the center;
+   the booklet drops a little so the inside cover has room above */
+html.pp-opening.pp-turned .pp-closed {
+  transform: translateX(-50%) translateY(calc(var(--bw) * .8)) rotate(90deg);
+  transition: transform .85s cubic-bezier(.55, 0, .3, 1), opacity .35s ease;
+}
+@keyframes pp-arrive {
+  from { opacity: 0; translate: 0 -16px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* a sheet is laid out landscape and turned back a quarter, so it reads upright once the booklet is turned */
+.pp-sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--bh);
+  height: var(--bw);
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+/* the photo page under the cover: same header, stripe, photo and fine print as the real one */
+.pp-mini-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 4px 12px 12px 4px;
+  background-color: var(--paper);
+  background-image: repeating-radial-gradient(circle at 30% 78%, transparent 0 5px, rgba(17,17,17,.05) 5px 6px);
+  box-shadow:
+    3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--ink),
+    6px 6px 0 -1px var(--paper), 6px 6px 0 0 var(--ink);
+  transition: box-shadow .85s cubic-bezier(.55, 0, .3, 1);
+}
+.pp-mini-sheet { display: flex; flex-direction: column; overflow: hidden; }
+/* when the script is running, the photo page holds an exact miniature of the real passport
+   (a copy scaled down to fit), so the zoom starts from the same picture it lands on.
+   The simple drawing above stays as the fallback. */
+.pp-mini-page.has-clone { border: 0; background: var(--paper); }
+.pp-mini-page.has-clone .pp-mini-sheet > :not(.pp-mini-clone) { display: none; }
+.pp-mini-clone { position: absolute; top: 0; left: 0; margin: 0; transform-origin: 0 0; pointer-events: none; }
+.pp-mini-head { position: relative; flex: 0 0 11%; background: var(--indigo); }
+.pp-mini-head::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--coral) 0 20%, var(--signal-yellow) 20% 40%, var(--pink) 40% 60%, var(--periwinkle) 60% 80%, var(--lime) 80% 100%);
+}
+.pp-mini-body { display: flex; gap: 7%; padding: 9% 8% 0; }
+.pp-mini-photo { width: 27%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; display: block; }
+.pp-mini-lines { flex: 1; display: flex; flex-direction: column; gap: 9px; padding-top: 3%; }
+.pp-mini-lines i { display: block; height: 5px; border-radius: 2px; background: #d6d6d6; }
+.pp-mini-lines i:first-child { height: 10px; width: 80%; background: var(--indigo); margin-bottom: 4px; }
+.pp-mini-lines i:nth-child(2) { width: 65%; }
+.pp-mini-lines i:nth-child(3) { width: 50%; }
+.pp-mini-lines i:nth-child(4) { width: 58%; }
+.pp-mini-mrz { margin-top: auto; border-top: 2px solid var(--ink); padding: 5% 8% 6%; display: flex; flex-direction: column; gap: 6px; }
+.pp-mini-mrz i { display: block; height: 4px; background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 8px); opacity: .55; }
+
+/* the cover board: front face outside, inside face printed, hinged on the spine */
+.pp-cover {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(.6, 0, .25, 1);
+}
+html.pp-opening .pp-cover { transform: rotateY(-180deg); }
+.pp-cover-front, .pp-cover-back {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  background: var(--indigo);
+  backface-visibility: hidden;
+  transition: box-shadow .85s cubic-bezier(.55, 0, .3, 1);
+}
+/* front: laid out like a real passport cover. Name at the top, crest in the middle with the word
+   under it, chip symbol at the foot. One foil color (mint), lots of air. */
+.pp-cover-front {
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15% 10% 12%;
+  color: var(--mint);
+  text-align: center;
+}
+.pp-cover-kicker, .pp-cover-title, .pp-cover-sub { margin: 0; text-transform: uppercase; }
+.pp-cover-kicker { font-size: 11px; font-weight: 600; letter-spacing: .32em; margin-right: -.32em; }
+.pp-cover-mid { display: flex; flex-direction: column; align-items: center; margin-top: -8%; }
+.pp-cover-crest {
+  display: block;
+  width: 108px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  box-shadow: 0 0 0 5px var(--indigo), 0 0 0 6.5px var(--mint);
+}
+.pp-cover-title { font-size: 20px; font-weight: 700; font-stretch: 125%; letter-spacing: .34em; margin-right: -.34em; }
+.pp-cover-sub { margin-top: 8px; font-size: 9px; font-weight: 600; letter-spacing: .28em; margin-right: -.28em; opacity: .8; }
+.pp-cover-chip { width: 30px; height: auto; display: block; }
+
+/* inside cover: kept simple, since it's only seen for a moment. A fine security pattern in mint
+   with the crest at the center, no text. */
+.pp-cover-back {
+  transform: rotateY(180deg);
+  border-radius: 12px 4px 4px 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+  background-color: var(--indigo);
+  background-image:
+    repeating-radial-gradient(ellipse at 50% 120%, transparent 0 7px, rgba(95, 240, 192, .14) 7px 8px),
+    repeating-radial-gradient(ellipse at 50% -20%, transparent 0 11px, rgba(95, 240, 192, .08) 11px 12px);
+}
+.pp-inside-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 12%;
+  color: var(--mint);
+  text-align: center;
+}
+.pp-inside-crest { width: 64px; height: 64px; border-radius: 50%; display: block; box-shadow: 0 0 0 5px var(--indigo), 0 0 0 6.5px var(--mint); }
+
+/* turned a quarter: flip each shadow's direction so it still falls down and to the right on screen */
+html.pp-turned .pp-cover-front { box-shadow: 5px -5px 0 var(--ink); }
+html.pp-turned .pp-cover-back { box-shadow: 5px -5px 0 var(--ink); }
+html.pp-turned .pp-mini-page {
+  box-shadow:
+    3px -3px 0 -1px var(--paper), 3px -3px 0 0 var(--ink),
+    6px -6px 0 -1px var(--paper), 6px -6px 0 0 var(--ink);
+}
+
+/* phones: opened like a book, the spread is two booklets wide, so each stays under half the screen */
+@media (max-width: 600px) {
+  html.pp-intro .pp-closed { --bw: min(45vw, 280px); top: 20px; }
+  .pp-cover-front { padding: 14% 8% 11%; }
+  .pp-cover-kicker { font-size: 8px; letter-spacing: .24em; margin-right: -.24em; }
+  .pp-cover-crest { width: 64px; margin-bottom: 10px; box-shadow: 0 0 0 3px var(--indigo), 0 0 0 4.5px var(--mint); }
+  .pp-cover-title { font-size: 13px; letter-spacing: .26em; margin-right: -.26em; }
+  .pp-cover-sub { font-size: 8px; margin-top: 6px; letter-spacing: .2em; margin-right: -.2em; }
+  .pp-cover-chip { width: 24px; }
+  .pp-mini-lines { gap: 6px; }
+  .pp-mini-lines i { height: 4px; }
+  .pp-mini-lines i:first-child { height: 7px; }
+  .pp-mini-mrz { gap: 4px; }
+  .pp-mini-mrz i { height: 3px; }
+  .pp-inside-sheet { gap: 7px; padding: 0 9%; }
+  .pp-inside-crest { width: 40px; height: 40px; box-shadow: 0 0 0 3px var(--indigo), 0 0 0 4.5px var(--mint); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.pp-intro .pp-closed { display: none; }
+  html.pp-intro .pp-book { opacity: 1; }
+}

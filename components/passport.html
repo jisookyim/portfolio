@@ -1,5 +1,41 @@
 <!-- Passport: personal card. The From → To journey lives on the boarding passes only. Edit wording here; rebuild with node scripts/build-site.mjs.
      Plane icon: Material Icons "flight" (Apache 2.0), rotated to point right. -->
+<!-- .pp-closed is the closed passport shown only on the first homepage visit in a session: it opens like a book,
+     turns sideways like a real passport so the photo page reads landscape, and that page grows into the real one
+     (.pp-book wraps the real page for that step; .pp-camera holds the booklet so it can zoom along with it). See components/passport-intro.js.
+     Decorative, hidden from screen readers. -->
+<div class="pp-stage">
+  <div class="pp-camera">
+  <div class="pp-closed" aria-hidden="true">
+    <div class="pp-mini-page">
+      <div class="pp-sheet pp-mini-sheet">
+        <div class="pp-mini-head"></div>
+        <div class="pp-mini-body">
+          <img class="pp-mini-photo" src="assets/headshot.jpg" alt="">
+          <span class="pp-mini-lines"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="pp-mini-mrz"><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="pp-cover">
+      <div class="pp-cover-front">
+        <p class="pp-cover-kicker">Ji-Sook Yim</p>
+        <div class="pp-cover-mid">
+          <img class="pp-cover-crest" src="assets/brand/jsy-mark.webp" alt="" width="120" height="120">
+          <p class="pp-cover-title">Passport</p>
+          <p class="pp-cover-sub">Product design</p>
+        </div>
+        <svg class="pp-cover-chip" viewBox="0 0 48 30" focusable="false"><rect x="1" y="1" width="46" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8h34M7 22h34" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <div class="pp-cover-back">
+        <div class="pp-sheet pp-inside-sheet">
+          <img class="pp-inside-crest" src="assets/brand/jsy-mark.webp" alt="" width="64" height="64">
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+<div class="pp-book">
 <section class="passport" aria-label="Passport">
     <div class="pp-head"><span>Passport</span><span>Product design</span></div>
 
@@ -82,3 +118,5 @@
     <p class="mrz" aria-hidden="true"><span>P&lt;UXDYIM&lt;&lt;JI&lt;SOOK&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span>PRODUCT&lt;DESIGN&lt;&lt;MENTOR&lt;&lt;15&lt;YEARS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></p>
 
   </section>
+</div>
+</div>

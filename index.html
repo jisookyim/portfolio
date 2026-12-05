@@ -9,13 +9,17 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<!-- Passport cover intro: play once per visit, not for reduced motion or links further down the page.
+     The 8-second timer is a safety net so the cover can never get stuck if the script below fails. -->
+<script>try{if(!location.hash&&!sessionStorage.getItem("pp-opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pp-intro");setTimeout(function(){document.documentElement.classList.remove("pp-intro")},8000)}}catch(e){}</script>
 <link rel="stylesheet" href="components/site.css?v=ea490352">
-<link rel="stylesheet" href="components/boarding-pass.css?v=1b4cae02">
+<link rel="stylesheet" href="components/boarding-pass.css?v=e2609343">
 <link rel="stylesheet" href="components/hero.css?v=90e08546">
-<link rel="stylesheet" href="components/passport.css?v=b86eb2de">
+<link rel="stylesheet" href="components/passport.css?v=fa5db38c">
 <link rel="stylesheet" href="components/recommendation.css?v=ba19e51f">
-<link rel="stylesheet" href="components/stamp-postcards.css?v=b9a91a48">
+<link rel="stylesheet" href="components/stamp-postcards.css?v=763d23ab">
 <link rel="stylesheet" href="components/theme-departure-board.css?v=e0640ebf">
+<link rel="stylesheet" href="components/cursor.css?v=864e0ece">
 </head>
 <body>
 
@@ -46,6 +50,42 @@
 
   <div class="page-width">
 
+<!-- .pp-closed is the closed passport shown only on the first homepage visit in a session: it opens like a book,
+     turns sideways like a real passport so the photo page reads landscape, and that page grows into the real one
+     (.pp-book wraps the real page for that step; .pp-camera holds the booklet so it can zoom along with it). See components/passport-intro.js.
+     Decorative, hidden from screen readers. -->
+<div class="pp-stage">
+  <div class="pp-camera">
+  <div class="pp-closed" aria-hidden="true">
+    <div class="pp-mini-page">
+      <div class="pp-sheet pp-mini-sheet">
+        <div class="pp-mini-head"></div>
+        <div class="pp-mini-body">
+          <img class="pp-mini-photo" src="assets/headshot.jpg" alt="">
+          <span class="pp-mini-lines"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="pp-mini-mrz"><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="pp-cover">
+      <div class="pp-cover-front">
+        <p class="pp-cover-kicker">Ji-Sook Yim</p>
+        <div class="pp-cover-mid">
+          <img class="pp-cover-crest" src="assets/brand/jsy-mark.webp" alt="" width="120" height="120">
+          <p class="pp-cover-title">Passport</p>
+          <p class="pp-cover-sub">Product design</p>
+        </div>
+        <svg class="pp-cover-chip" viewBox="0 0 48 30" focusable="false"><rect x="1" y="1" width="46" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8h34M7 22h34" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <div class="pp-cover-back">
+        <div class="pp-sheet pp-inside-sheet">
+          <img class="pp-inside-crest" src="assets/brand/jsy-mark.webp" alt="" width="64" height="64">
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+<div class="pp-book">
 <section class="passport" aria-label="Passport">
     <div class="pp-head"><span>Passport</span><span>Product design</span></div>
 
@@ -128,6 +168,8 @@
     <p class="mrz" aria-hidden="true"><span>P&lt;UXDYIM&lt;&lt;JI&lt;SOOK&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span>PRODUCT&lt;DESIGN&lt;&lt;MENTOR&lt;&lt;15&lt;YEARS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span></p>
 
   </section>
+</div>
+</div>
 
 
   <section class="projects">
@@ -307,7 +349,9 @@
 </footer>
 
 <script src="components/hero.js?v=4eb4ec81" defer></script>
+<script src="components/passport-intro.js?v=706c5dae" defer></script>
 <script type="application/json" id="stamp-data">{"mentorship":{"open_label":"Open Mentorship postcards","link":{"text":"See my ADPList profile","href":"https://adplist.org/mentors/ji-sook-yim"},"cards":[{"type":"quote","quote":"I left the session feeling much clearer and encouraged about my next steps. Highly recommend talking to her if you’re navigating the UX field or feeling stressed about your career search.","name":"Kiyo Yang","title":"UX Designer, HungerRush","sign":"Kiyo","mark":"ADPLIST"},{"type":"quote","quote":"After listening to my unique situation, she had various ideas to help me increase my influence within my design team and across my organization.","name":"Eric Wagner","title":"Senior Product Designer, Thrive Global","sign":"Eric","mark":"ADPLIST"},{"type":"quote","quote":"She was incredibly helpful in reviewing my resume and providing a fresh perspective on how to stand out in the current market.","name":"Kuo-Chen (Kacy) Jung","title":"UX design student, Design Lab","sign":"Kacy","mark":"ADPLIST"},{"type":"quote","quote":"She has exceptional communication skills and deep subject knowledge and the structured approach to the session and review made the session incredibly valuable to me.","name":"Hammad Javaid","title":"UX Student, Purdue","sign":"Hammad","mark":"ADPLIST"}]},"sxsw":{"open_label":"Open SXSW postcards","cards":[{"type":"photo","src":"assets/stamps/sxsw-01.webp","alt":"Ji-Sook wearing a SXSW 2025 lanyard beside a table sign reading Interactive and Convergence Mentor","caption":"SXSW 2025, Interactive & Convergence Mentor","mark":"SXSW","note":"Table 7, tea in hand, ready to mentor."},{"type":"photo","src":"assets/stamps/sxsw-02.webp","alt":"Ji-Sook at a table with a SXSW 2026 sign reading Innovation Mentors","caption":"SXSW 2026, Innovation Mentor","mark":"SXSW","note":"Back again! Table 2 this year."}]},"solo":{"open_label":"Open Solo travel postcards","cards":[{"type":"photo","src":"assets/stamps/travel-01.webp","alt":"Ji-Sook holding a Swiss flag in the snow at Jungfraujoch, with mountains behind","caption":"Jungfraujoch, Switzerland","mark":"JUNGFRAU","note":"Made it to the Top of Europe. Bundle up!"},{"type":"photo","src":"assets/stamps/travel-02.webp","alt":"Ji-Sook sitting on a boulder during a mountain hike, with pine trees and a rocky peak behind","caption":"South Lake Tahoe, CA","mark":"TAHOE","note":"Found the perfect rock for a break."},{"type":"photo","src":"assets/stamps/travel-03.webp","alt":"Ji-Sook in a pale blue dress beside a pond and a traditional Korean pavilion","caption":"Seoul, Korea","mark":"SEOUL","note":"Fall colors by the pond."},{"type":"photo","src":"assets/stamps/travel-04.webp","alt":"Ji-Sook in a patterned scarf in front of old brick and stone ruins","caption":"Düsseldorf, Germany","mark":"DÜSSELDORF","note":"Exploring the imperial palace ruins."},{"type":"photo","src":"assets/stamps/travel-05.webp","alt":"Ji-Sook in a colorful top in front of a large domed terracotta church","caption":"Bologna, Italy","mark":"BOLOGNA","note":"San Luca after a 1-hour uphill walk."},{"type":"photo","src":"assets/stamps/travel-06.webp","alt":"Ji-Sook smiling in a maroon jacket above a lake with icebergs, a glacier and green mountains in Chugach National Forest","caption":"Seward, Alaska","mark":"SEWARD","note":"Had no idea the glaciers were so blue!"}]},"swatch":{"open_label":"Open Swatch postcards","cards":[{"type":"photo","src":"assets/stamps/swatch-02.webp","alt":"Dozens of colorful Swatch watches pinned in rows on a cork board","caption":"The Cork Board","mark":"SWATCH","note":"Running out of space."},{"type":"photo","src":"assets/stamps/swatch-01.webp","alt":"A shelf of boxed art and travel Swatch watches, with more watches laid out in front","caption":"The Art & Travel Shelf","mark":"SWATCH","note":"Bought a bookshelf to display more Swatches."}]},"piano":{"open_label":"Open Piano videos","link":{"text":"See my YouTube channel","href":"https://www.youtube.com/@JiSookYim"},"cards":[{"type":"video","id":"_chJXBZL-HQ","title":"If the Music from Squid Games Were Unnecessarily Dramatic","poster":"https://i.ytimg.com/vi/_chJXBZL-HQ/maxresdefault.jpg","mark":"PIANO","note":"Squid Game, but unnecessarily dramatic.","caption":"Squid Game Cover"},{"type":"video","id":"TF-0oq9ELRo","title":"Muse - Thought Contagion Piano Duet Cover (+9 More Muse Songs)","poster":"https://i.ytimg.com/vi/TF-0oq9ELRo/maxresdefault.jpg","mark":"PIANO","note":"A piano duet with myself, 10 Muse songs.","caption":"Muse Piano Duet"},{"type":"video","id":"hhZQkEef_lk","title":"Can't Help Falling in Love x Whatever You Like x The Real Slim Shady","poster":"https://i.ytimg.com/vi/hhZQkEef_lk/maxresdefault.jpg","mark":"PIANO","note":"Three songs that should not work together.","caption":"Elvis x T.I. x Eminem Mashup"}]},"jigsaw":{"open_label":"Open Jigsaw puzzle postcards","link":{"text":"See my puzzles on Instagram","href":"https://www.instagram.com/last3puzzlepieces"},"cards":[{"type":"photo","src":"assets/stamps/jigsaw-04.webp","alt":"Finished jigsaw puzzle showing rows of colorful toy minifigures","mark":"JIGSAW","note":"Spot your favorite minifigure.","caption":"LEGO Minifigures, 1000 pieces"},{"type":"photo","src":"assets/stamps/jigsaw-01.webp","alt":"Finished all-gold jigsaw puzzle with pieces arranged in circles","mark":"JIGSAW","note":"All gold. One of my hardest puzzles ever.","caption":"Krypt Gold, 631 pieces"},{"type":"photo","src":"assets/stamps/jigsaw-05.webp","alt":"Finished jigsaw puzzle shaped like a head in profile, filled with people doing yoga by a waterfall","mark":"JIGSAW","note":"A meditative puzzling experience.","caption":"Mental Wealth Collection 03, 1064 pieces"},{"type":"photo","src":"assets/stamps/jigsaw-02.webp","alt":"Finished jigsaw puzzle of an Art Deco painting of a woman in a green dress and white hat","mark":"JIGSAW","note":"Experiencing art up-close through a puzzle.","caption":"Young Girl in Green, 1000 pieces"},{"type":"photo","src":"assets/stamps/jigsaw-03.webp","alt":"Finished University of Chicago alumni jigsaw puzzle showing a grid of campus doorways","mark":"JIGSAW","note":"Walking down memory lane.","caption":"The University of Chicago Doors, 1000 pieces"}]}}</script>
 <script src="components/stamp-postcards.js?v=b7da0914" defer></script>
+<script src="components/cursor.js?v=8921f5fd" defer></script>
 </body>
 </html>

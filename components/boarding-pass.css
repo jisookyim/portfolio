@@ -24,7 +24,7 @@
   background: var(--paper);
   border: 2px solid var(--ink);
   border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--ink); /* solid offset shadow, same on every card; it does not change on hover */
+  box-shadow: 5px 5px 0 var(--ink); /* solid offset shadow, same on every card; it does not change on hover */
   transition: transform .35s cubic-bezier(.3, .7, .4, 1);
   padding: 48px 36px 36px; /* extra 12px on top for the red trim band */
   font-family: Archivo, Helvetica, Arial, sans-serif;
@@ -67,8 +67,8 @@
 }
 .bp-stub::before { top: 0; border-top: 0; border-radius: 0 0 16px 16px; }
 .bp-stub::after { bottom: 0; border-bottom: 0; border-radius: 16px 16px 0 0; }
-/* the card's 3px shadow must not run under a notch: a strip in the notch color covers it, so the notch reads as a cut-out */
-.bp-stub::after { box-shadow: 0 3px 0 0 var(--page); }
+/* the card's 5px shadow must not run under a notch: a strip in the notch color covers it, so the notch reads as a cut-out */
+.bp-stub::after { box-shadow: 0 5px 0 0 var(--page); }
 
 /* left column: title at the top, route under it, CTA sentence under that */
 .bp-title {
@@ -221,7 +221,7 @@ a.bp-cta:focus-visible { outline: none; }
   }
   .bp-stub::before, .bp-stub::after { top: -11px; bottom: auto; width: 14px; height: 24px; }
   .bp-stub::before { left: -2px; border: 2px solid var(--ink); border-left: 0; border-radius: 0 12px 12px 0; }
-  .bp-stub::after { left: auto; right: -2px; border: 2px solid var(--ink); border-right: 0; border-radius: 12px 0 0 12px; box-shadow: 3px 0 0 0 var(--page); }
+  .bp-stub::after { left: auto; right: -2px; border: 2px solid var(--ink); border-right: 0; border-radius: 12px 0 0 12px; box-shadow: 5px 0 0 0 var(--page); }
   .bp-title { font-size: 24px; margin: 0 0 18px; align-self: stretch; }
   .bp-route { padding: 12px 0; margin-bottom: 18px; gap: 10px; align-self: stretch; }
   .bp-v { font-size: 18px; font-stretch: 100%; }
