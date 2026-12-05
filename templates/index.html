@@ -12,6 +12,9 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<!-- Passport cover intro: play once per visit, not for reduced motion or links further down the page.
+     The 8-second timer is a safety net so the cover can never get stuck if the script below fails. -->
+<script>try{if(!location.hash&&!sessionStorage.getItem("pp-opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pp-intro");setTimeout(function(){document.documentElement.classList.remove("pp-intro")},8000)}}catch(e){}</script>
 <link rel="stylesheet" href="components/site.css">
 <link rel="stylesheet" href="components/boarding-pass.css">
 <link rel="stylesheet" href="components/hero.css">
@@ -19,6 +22,7 @@
 <link rel="stylesheet" href="components/recommendation.css">
 <link rel="stylesheet" href="components/stamp-postcards.css">
 <link rel="stylesheet" href="components/theme-departure-board.css">
+<link rel="stylesheet" href="components/cursor.css">
 </head>
 <body>
 
@@ -66,7 +70,9 @@
 {{site_footer}}
 
 <script src="components/hero.js" defer></script>
+<script src="components/passport-intro.js" defer></script>
 <script type="application/json" id="stamp-data">{{stamp_data}}</script>
 <script src="components/stamp-postcards.js" defer></script>
+<script src="components/cursor.js" defer></script>
 </body>
 </html>
