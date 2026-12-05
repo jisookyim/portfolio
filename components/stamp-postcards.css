@@ -269,8 +269,8 @@
   .pc-card.leaving-next, .pc-card.leaving-prev { opacity: 1; transform: none; }
 }
 
-/* corners and elevation follow DESIGN.md: the popup is a main object (14px corners, 3px solid shadow),
+/* corners and elevation follow DESIGN.md: the popup is a main object (14px corners, 5px solid shadow),
    the postcard inside is an image plate (8px), and buttons match (8px). The perforated stamp keeps its edge. */
-.pc-pop { border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.pc-pop { border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); }
 .pc-postcard { border-radius: 8px; overflow: hidden; }
 .pc-btn { border-radius: 8px; }
