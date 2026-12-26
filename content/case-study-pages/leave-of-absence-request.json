@@ -3,13 +3,13 @@
   "cover_alt": "Two overlapping screens from the leave request flow: the leave reason step with an AI-generated response, and a table comparing two leave options.",
   "cover_width": 2200,
   "cover_height": 1439,
-  "summary": "To compete as a full-service benefits platform, the company expanded into leave management. However, the core experience of requesting a leave of absence created escalations from clients and negative feedback from employees.",
+  "summary": "To compete as a full-service benefits platform, the company expanded into leave management. However, the core experience of requesting a leave of absence created escalations from clients and negative feedback from employees. I shaped the design strategy and worked hands-on to give employees clearer guidance when requesting a leave.",
   "details": [
     {
       "label": "Role",
       "items": [
-        "Product design lead: Shape design strategy while being hands-on",
-        "Guidance to content designer and researcher"
+        "Product design lead: Design strategy and hands-on design",
+        "Guided a content designer and a researcher"
       ]
     },
     {
@@ -31,7 +31,7 @@
   ],
   "sections": [
     {
-      "heading": "Problem",
+      "heading": "The Challenge",
       "blocks": [
         {
           "type": "text",
@@ -40,23 +40,23 @@
         {
           "type": "list",
           "items": [
-            "Being overwhelmed with volume of info",
-            "Uncertainty with providing incomplete info or making wrong choices",
-            "Confusion on their leave’s impact on pay and benefits"
+            "Overwhelmed by the volume of information",
+            "Unsure about providing incomplete information or making the wrong choice",
+            "Confused about their leave’s impact on pay and benefits"
           ]
         }
       ]
     },
     {
-      "heading": "Solution",
+      "heading": "Key Decisions",
       "blocks": [
         {
           "type": "text",
-          "text": "The solution centered on the key friction areas around leave reason, end date selection, and benefits impact understanding."
+          "text": "I focused the solution on the key friction areas: the leave reason, end date, and impact on benefits."
         },
         {
           "type": "text",
-          "text": "Due to timeline and client complexity, the experience around answering additional contextual questions about the employee’s leave was deferred to a future phase of the project."
+          "text": "Due to timeline and client complexity, additional contextual questions about the employee’s leave were deferred to a future phase."
         },
         {
           "type": "cards",
@@ -64,7 +64,7 @@
             {
               "title": "Smart Leave Reason Matching",
               "text": [
-                "Natural language input matches users with correct leave reason"
+                "Natural language input matches users with the correct leave reason"
               ],
               "icon": "sparkle"
             },
@@ -86,21 +86,20 @@
         },
         {
           "type": "subhead",
-          "text": "Prototype"
+          "text": "The Experience"
         },
         {
           "type": "video",
-          "src": "",
-          "poster": "assets/case-studies/leave-of-absence-request/prototype-poster.webp",
-          "width": 1500,
-          "height": 844,
-          "alt": "Prototype still: the leave dates step, with guided options to prioritize job protection or wage replacement.",
-          "note": "Prototype video to add"
+          "src": "assets/case-studies/leave-of-absence-request/leave-request.mp4",
+          "poster": "assets/case-studies/leave-of-absence-request/leave-request-poster.jpg",
+          "width": 1724,
+          "height": 1076,
+          "alt": "Silent 20-second video: an employee describes their leave in their own words, AI matches it to maternity leave, they get help choosing an end date, compare two leave durations side by side, then continue to additional details and review."
         }
       ]
     },
     {
-      "heading": "Process",
+      "heading": "How I Led",
       "blocks": [
         {
           "type": "subhead",
@@ -120,14 +119,7 @@
         },
         {
           "type": "text",
-          "text": "Primary research methods consisted of:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "CSAT surveys",
-            "Interviews with clients at risk of not renewing the contract and employees who used leave management tool"
-          ]
+          "text": "Research methods included interviews with clients at risk of not renewing their contract, and employees who used the leave management tool."
         },
         {
           "type": "image",
@@ -164,11 +156,27 @@
         },
         {
           "type": "subhead",
-          "text": "User Flow"
+          "text": "Getting Stakeholder Buy-In"
         },
         {
           "type": "text",
-          "text": "I mapped out a user flow based on the product requirements doc to use for initial discussion with the PM and engineering team, focusing on the leave reason, end date selection, and benefit impact steps."
+          "text": "An exec didn’t think the leave reason needed natural language input, since he expected employees to go to the chatbot for guidance. I made the case for keeping AI guidance in context, because opening a chat window would disrupt the flow. I also used metrics to show that a wrong leave reason affects the rest of the flow, leading to more rejected requests and case manager tickets. This helped get his buy-in."
+        },
+        {
+          "type": "subhead",
+          "text": "Including Engineering Upfront"
+        },
+        {
+          "type": "text",
+          "text": "Engineering was typically involved closer to final design handoff. On this project, the PM and I included them from day 1 so they had full context on the problem. This surfaced feasibility challenges and new ideas early, with quicker feedback on design iterations."
+        },
+        {
+          "type": "subhead",
+          "text": "Mapping the End-to-End Flow"
+        },
+        {
+          "type": "text",
+          "text": "I mapped the experience end to end, focusing on the leave reason, end date selection, and benefit impact steps. This included how employees could go back and correct the leave reason if the AI got it wrong. I used the flow to guide early discussions with the PM and engineering team."
         },
         {
           "type": "image",
@@ -180,7 +188,7 @@
       ]
     },
     {
-      "heading": "Design Iterations",
+      "heading": "Design Direction",
       "blocks": [
         {
           "type": "subhead",
@@ -188,7 +196,7 @@
         },
         {
           "type": "text",
-          "text": "Engineering team surfaced the use case of the AI-generated leave reason having various levels of confidence, which influenced design for various use cases and ways for users to “recover” from dead ends."
+          "text": "The engineering team pointed out that the AI-generated leave reason could have different levels of confidence. I designed for each level, so users could recover from dead ends."
         },
         {
           "type": "image",
@@ -203,7 +211,7 @@
         },
         {
           "type": "text",
-          "text": "Content design was crucial to the final design, balancing plain language with additional guidance without overwhelming the user."
+          "text": "Content design was crucial to the final design, balancing plain language with enough guidance without overwhelming the user."
         },
         {
           "type": "image",
@@ -214,7 +222,7 @@
         },
         {
           "type": "text",
-          "text": "I reframed the comparison screen to less literal about the weekly breakdown, and more on what users would care most. What would they gain or give up between the two durations?"
+          "text": "I reframed the comparison screen to focus less on the weekly breakdown and more on what users would care about most: what they would gain or give up between the two durations."
         },
         {
           "type": "image",
@@ -229,19 +237,8 @@
       "heading": "Impact",
       "blocks": [
         {
-          "type": "text",
-          "text": "The project’s value extended beyond the expected KPIs. It demonstrated how strong partnership with engineering and thoughtfulness behind the solution can drive better outcomes across cross-team collaboration and client relationships."
-        },
-        {
           "type": "cards",
           "items": [
-            {
-              "text": [
-                "Prevented redesign delays due to early engineering involvement",
-                "Set example for an AI-embedded experience without forcing a chatbot"
-              ],
-              "icon": "clock"
-            },
             {
               "text": [
                 "Decreased escalations from a high-risk client"
@@ -250,7 +247,14 @@
             },
             {
               "text": [
-                "Expected KPIs: % decrease in rejected requests, % increase in request submissions, and increase in Leaves CSAT"
+                "Prevented redesign delays by involving engineering early",
+                "Set an example for an AI-embedded experience without forcing a chatbot"
+              ],
+              "icon": "clock"
+            },
+            {
+              "text": [
+                "Expected results: fewer rejected requests, more request submissions, and higher Leaves CSAT"
               ],
               "icon": "trend"
             }
@@ -259,22 +263,18 @@
       ]
     },
     {
-      "heading": "Challenges & Learnings",
+      "heading": "What I Learned",
       "blocks": [
         {
           "type": "list",
           "items": [
             {
-              "lead": "Ground rationale in data for stakeholder buy-in",
-              "text": "An exec was concerned with using natural language input for the leave reason, as his expectation was that most AI-supported guidance would be done through the chatbot. Framing the key problem on the leave reason and its trickle-down impact on the rest of the flow, along with supporting metrics on the volume of rejected requests and case manager tickets, helped get buy-in."
+              "lead": "Embed AI guidance in context",
+              "text": "AI chat shouldn’t be the default for every AI experience. Employees needed guidance at the step where they were unsure, like choosing a leave reason. Data on rejected requests helped shift the discussion from the chatbot to focusing on how to embed AI guidance in context of a flow."
             },
             {
-              "lead": "Prioritize for majority of use cases staying cognizant of more complex edge cases",
-              "text": "A handful of clients had very complex policies that created challenges with the pre-set leave end date options and corresponding benefits comparison view. We took those as edge cases rather than over-rotating on a solution that accommodated for outlier clients."
-            },
-            {
-              "lead": "Include engineering team upfront",
-              "text": "Unlike typical projects where the engineering team was involved closer to final design handoff, the PM and I engaged the engineering team from day 1 so they had full context on the problem space. This helped surface feasibility challenges and new ideas early, creating quicker feedback loops for design iterations."
+              "lead": "Prioritize for the majority of use cases",
+              "text": "A handful of clients had very complex policies that didn’t fit the pre-set end date options and benefits comparison. I treated those as edge cases rather than designing the solution around outlier clients."
             }
           ]
         }
