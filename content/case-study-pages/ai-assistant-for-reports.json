@@ -95,10 +95,10 @@
         {
           "type": "video",
           "src": "assets/case-studies/ai-assistant-for-reports/report-authoring.mp4",
-          "width": 1920,
-          "height": 1080,
+          "width": 1520,
+          "height": 1074,
           "alt": "Silent 11-second video: from the analytics home page, a user opens the AI Assistant, chooses to create a pension report, describes the data to include, and gets a finished report.",
-          "poster": "assets/case-studies/ai-assistant-for-reports/prototype-poster.webp"
+          "poster": "assets/case-studies/ai-assistant-for-reports/report-authoring-poster.jpg"
         }
       ]
     },
