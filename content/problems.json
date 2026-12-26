@@ -1,0 +1,59 @@
+{
+  "title": "Problems I Help Solve",
+  "groups": [
+    {
+      "gate": "A",
+      "title": "Business",
+      "problems": [
+        {
+          "icon": "shapes",
+          "problem": "Our product is inconsistent, cluttered and hard to use",
+          "action": "Guided page templates and content hierarchy across 5 product areas, defining what stays consistent and what can flex",
+          "outcome": "A cohesive, more usable experience, well received by clients in demos"
+        },
+        {
+          "icon": "adjust",
+          "problem": "Our design system can’t adapt to each client",
+          "action": "Led the redesign of the entire design system, making client branding intentional from the component level up",
+          "outcome": "One system that lets each client’s identity come through without overpowering the experience"
+        }
+      ]
+    },
+    {
+      "gate": "B",
+      "title": "Process",
+      "problems": [
+        {
+          "icon": "silos",
+          "problem": "Our teams are designing in silos",
+          "action": "Led design system governance and design reviews to align teams on components, patterns and structure",
+          "outcome": "Shared design decisions that keep the work consistent and cohesive across teams"
+        },
+        {
+          "icon": "ai",
+          "problem": "AI makes design faster, but less consistent",
+          "action": "Shifted from static mockups to working AI prototypes, guided by a knowledge base of our design standards",
+          "outcome": "Earlier feedback and alignment, because teams react to something they can use"
+        }
+      ]
+    },
+    {
+      "gate": "C",
+      "title": "Team",
+      "problems": [
+        {
+          "icon": "research",
+          "problem": "Our small research team can’t support every product team",
+          "action": "Repositioned a two-person team to get involved earlier, and helped build our own way to recruit participants",
+          "outcome": "Research is becoming a strategic partner across the product org"
+        },
+        {
+          "icon": "reorg",
+          "problem": "A reorg is hurting team morale",
+          "action": "Communicated openly, acknowledged the uncertainty, and focused the team on work that mattered",
+          "outcome": "A resilient team that trusted my leadership through the change"
+        }
+      ]
+    }
+  ]
+}

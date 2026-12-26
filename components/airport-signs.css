@@ -1,0 +1,151 @@
+/* Airport signs: homepage snapshot of problems, actions and outcomes. Nothing to open, no links.
+   Three wide overhead signs (Gate A Business, Gate B Process, Gate C Team), one hanging from the next.
+   Wording lives in content/problems.json. Colors come from DESIGN.md. */
+
+.problems { padding-bottom: 96px; }
+
+/* the rail the first sign hangs from */
+.signs { display: grid; grid-auto-rows: 1fr; gap: 24px; padding-top: 24px; border-top: 4px solid var(--ink); }
+
+.sign {
+  position: relative;
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  background: var(--signal-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+/* two posts up to the rail, or to the sign above */
+.sign::before, .sign::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 4px;
+  height: 26px;
+  background: var(--ink);
+}
+.sign::before { left: 86px; }
+.sign::after { right: 86px; }
+
+/* pausing on the black gate panel: the whole sign swings on its posts and settles (components/airport-signs.js).
+   Moving on to the text settles it at once, so nothing moves while people read. Not with reduced motion.
+   --sway is the sideways distance in px; the 26px posts lean to match, so their tops stay on the rail. */
+@property --sway { syntax: "<number>"; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign.is-swaying, .sign.is-settling { transform: translateX(calc(var(--sway) * 1px)); }
+  .sign.is-swaying::before, .sign.is-swaying::after,
+  .sign.is-settling::before, .sign.is-settling::after { transform-origin: 50% 100%; transform: skewX(atan(calc(var(--sway) / 26))); }
+  .sign.is-swaying { animation: sign-sway 1.6s ease-in-out; }
+  .sign.is-settling { transition: --sway .25s ease-out; }
+}
+@keyframes sign-sway {
+  0%, 100% { --sway: 0; }
+  20% { --sway: 8; }
+  50% { --sway: -5; }
+  78% { --sway: 2; }
+}
+
+/* gate panel */
+.sign-gate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  border-radius: 11px 0 0 11px;
+  background: var(--ink);
+  color: var(--signal-yellow);
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.sign-gate-word { font-size: 22px; }
+/* the letter sits in a round gate sign */
+.sign-gate-letter {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 16px 0;
+  border-radius: 50%;
+  background: var(--signal-yellow);
+  color: var(--ink);
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.sign-gate-name { font-size: 22px; color: var(--paper); }
+
+/* problem | what I did | outcome. The outcome column is white so results stand out. */
+.sign-body { display: grid; grid-template-rows: auto 1fr 1fr; }
+.sign-cols, .sign-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+.sign-cols > *, .sign-item > * { margin: 0; padding: 16px 24px; }
+.sign-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.sign-cols > * { padding-top: 12px; padding-bottom: 12px; }
+.sign-item { border-top: 2px solid var(--ink); }
+.sign-item > * { display: flex; align-items: center; line-height: 1.35; }
+.sign-cols > :last-child, .sign-item > :last-child { background: var(--paper); border-left: 2px solid var(--ink); }
+.sign-cols > :last-child { border-top-right-radius: 12px; }
+.sign-item:last-child > :last-child { border-bottom-right-radius: 12px; }
+
+.sign-item p { margin: 0; text-wrap: balance; }
+.sign-problem { gap: 16px; }
+/* pictogram tile: yellow icon on black, the reverse of the gate sign */
+.sign-icon { flex: none; width: 64px; height: 64px; padding: 10px; border-radius: 8px; background: var(--ink); color: var(--signal-yellow); }
+
+/* labels repeat in every entry for screen readers; phones show them */
+.sign-item .sign-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .sign { grid-template-columns: 128px minmax(0, 1fr); }
+  .sign::before { left: 62px; }
+  .sign::after { right: 62px; }
+  .sign-gate { padding: 16px; }
+  .sign-gate-letter { width: 88px; height: 88px; font-size: 60px; }
+  .sign-cols > *, .sign-item > * { padding-left: 16px; padding-right: 16px; }
+  .sign-problem { gap: 12px; }
+  .sign-icon { width: 40px; height: 40px; padding: 6px; }
+  .sign-item { font-size: 16px; }
+}
+
+/* phones: the gate becomes a top band and each entry stacks, with its labels showing.
+   The outcome is a white panel inside its own yellow entry, and all text shares one left edge (20px):
+   the icon sits on the right, and the panel's 8px margin + 12px padding add up to the same 20px. */
+@media (max-width: 700px) {
+  .problems { padding-bottom: 64px; }
+  .signs { grid-auto-rows: auto; }
+  .sign { display: block; }
+  .sign-gate { flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 11px 11px 0 0; }
+  .sign-gate-letter { width: 40px; height: 40px; margin: 0; font-size: 28px; }
+  .sign-gate-name { margin: 0 0 0 auto; }
+  .sign-cols { display: none; }
+  .sign-body, .sign-item { display: block; }
+  .sign-item:first-of-type { border-top: 0; }
+  .sign-item + .sign-item { border-top: 2px solid var(--ink); }
+  .sign-item > * { padding: 16px 20px; }
+  .sign-problem { gap: 16px; justify-content: space-between; }
+  .sign-icon { order: 1; width: 48px; height: 48px; padding: 8px; }
+  .sign-item .sign-label { position: static; display: block; width: auto; height: auto; clip: auto; margin-bottom: 4px; }
+  .sign-action { padding-top: 0; }
+  .sign-item > :last-child,
+  .sign-item:last-child > :last-child { margin: 0 8px 8px; padding: 12px; border: 0; border-radius: 8px; }
+}
