@@ -247,10 +247,15 @@
             },
             {
               "text": [
-                "Prevented redesign delays by involving engineering early",
-                "Set an example for an AI-embedded experience without forcing a chatbot"
+                "Prevented redesign delays by involving engineering early"
               ],
               "icon": "clock"
+            },
+            {
+              "text": [
+                "Set an example for an AI-embedded experience without forcing a chatbot"
+              ],
+              "icon": "sparkle"
             },
             {
               "text": [
