@@ -90,15 +90,14 @@
         },
         {
           "type": "subhead",
-          "text": "Prototype"
+          "text": "Final Experience"
         },
         {
           "type": "video",
-          "src": "",
-          "width": 1400,
-          "height": 788,
-          "alt": "Prototype still: the analytics home page with an Ask about reports button in the navigation.",
-          "note": "Prototype video to add",
+          "src": "assets/case-studies/ai-assistant-for-reports/report-authoring.mp4",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Silent 11-second video: from the analytics home page, a user opens the AI Assistant, chooses to create a pension report, describes the data to include, and gets a finished report.",
           "poster": "assets/case-studies/ai-assistant-for-reports/prototype-poster.webp"
         }
       ]
