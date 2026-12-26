@@ -133,6 +133,44 @@ const heroHtml = `<section class="hero" aria-label="From and to" data-interval="
 const stamps = JSON.parse(read("content/stamps.json"));
 const stampData = JSON.stringify(stamps).replace(/</g, "\\u003c");
 
+// --- airport signs: content/problems.json ---
+// One overhead sign each for business, products and team. Every entry shows the problem, what Ji-Sook did and the outcome.
+const problems = JSON.parse(read("content/problems.json"));
+// Icons: Google Material Symbols, Outlined, weight 300 (Apache 2.0). Decorative, so hidden from screen readers.
+const signIcons = {
+  shapes: "m288.31-539.85 192.31-310.92 192.3 310.92H288.31ZM704.27-95.39q-68.04 0-114-46.15-45.96-46.15-45.96-114.19 0-68.04 45.96-114 45.96-45.96 114-45.96 68.04 0 114.19 45.96 46.15 45.96 46.15 114 0 68.04-46.15 114.19-46.15 46.15-114.19 46.15Zm-568.88-23.84v-277.46h277.46v277.46H135.39Zm569.15-21.54q47.92 0 81.31-33.46 33.38-33.46 33.38-81.6 0-48.14-33.46-81.31t-81.57-33.17q-48.12 0-81.32 33.31-33.19 33.3-33.19 81.54 0 47.92 33.31 81.31 33.3 33.38 81.54 33.38Zm-523.77-23.85h186.69v-186.69H180.77v186.69Zm188.61-420.61h222.85L480.62-764.31 369.38-585.23Zm111.24 0ZM367.46-351.31Zm337 95.77Z", // category
+  adjust: "M440.46-130v-209.23h45.39V-257H830v45.38H485.85V-130h-45.39ZM130-211.62V-257h225.08v45.38H130Zm179.69-164.07v-81.62H130v-45.38h179.69v-82.85h45.39v209.85h-45.39Zm130.77-81.62v-45.38H830v45.38H440.46Zm164.46-163.84V-830h45.39v81.62H830V-703H650.31v81.85h-45.39ZM130-703v-45.38h389.54V-703H130Z", // tune
+  silos: "M135.23-175.23q-39.84-39.85-39.84-97.46 0-57.62 39.84-97.46Q175.08-410 232.69-410q57.62 0 97.46 39.85Q370-330.31 370-272.69q0 57.61-39.85 97.46-39.84 39.84-97.46 39.84-57.61 0-97.46-39.84Zm495.42 0q-40.03-39.85-40.03-97.46 0-57.62 40.03-97.46Q670.69-410 728.12-410q57.42 0 97.26 39.85 39.85 39.84 39.85 97.46 0 57.61-39.85 97.46-39.84 39.84-97.26 39.84-57.43 0-97.47-39.84Zm-332.92-32.34q26.89-26.79 26.89-65.03 0-38.25-26.8-65.13-26.8-26.89-65.04-26.89-38.24 0-65.13 26.8-26.88 26.8-26.88 65.04 0 38.24 26.8 65.13 26.79 26.88 65.03 26.88 38.25 0 65.13-26.8Zm495.23 0q26.89-26.79 26.89-65.03 0-38.25-26.8-65.13-26.8-26.89-64.8-26.89t-65.12 26.8Q636-311.02 636-272.78q0 38.24 27.04 65.13 27.04 26.88 65.04 26.88 38 0 64.88-26.8ZM383.35-590.65q-40.04-40.04-40.04-97.47 0-57.42 40.04-97.26 40.04-39.85 97.46-39.85 57.42 0 97.27 39.85 39.84 39.84 39.84 97.26 0 57.43-39.84 97.47-39.85 40.03-97.27 40.03-57.42 0-97.46-40.03Zm162.3-32.39q26.89-27.04 26.89-65.04 0-38-26.8-64.88-26.79-26.89-64.79-26.89-38.01 0-65.13 26.8-27.13 26.8-27.13 64.8t27.04 65.12Q442.77-596 480.77-596q38 0 64.88-27.04Zm-65.03-64.88Zm247.3 415.23Zm-495.23 0Z", // workspaces
+  ai: "m748.92-641.92-37.23-86.54-89.38-39.08 89.38-38.84 37.23-82.69 37.23 82.69 89.39 38.84-89.39 39.08-37.23 86.54Zm0 570.38-37.23-83.69-89.38-38.46 89.38-38.85 37.23-87.15 37.23 87.15 89.39 38.85-89.39 38.46-37.23 83.69ZM335.69-233.23l-78.92-170.08-172.92-77.31 172.92-77.3 78.92-169.46 79.54 169.46 172.31 77.3-172.31 77.31-79.54 170.08Zm0-111.85 45.69-93.3 94.93-42.24-94.93-42.23-45.69-93.3-45.07 93.3-95.54 42.23 95.54 42.24 45.07 93.3Zm0-135.54Z", // auto_awesome
+  research: "M440.31-506.92q-54.83 0-93.91-39.15-39.09-39.15-39.09-93.35 0-55.33 39.15-94.11t93.35-38.78q55.32 0 94.1 38.78 38.78 38.78 38.78 93.61 0 54.82-38.78 93.91-38.78 39.09-93.6 39.09Zm-.34-45.39q36.88 0 62.11-25.63 25.23-25.64 25.23-61.64 0-36.88-25.2-62.11-25.2-25.23-61.58-25.23-36.38 0-62.11 25.2-25.73 25.2-25.73 61.57 0 36.38 25.64 62.11 25.64 25.73 61.64 25.73ZM876.46-51.54 750.69-177.69q-21.84 16.23-44.81 22.53-22.96 6.31-45.37 6.31-63.36 0-107.51-44.15-44.15-44.15-44.15-107.23 0-63.08 44.15-107t107.23-43.92q63.08 0 107 44.21t43.92 107.37q0 22.49-6.11 45.45-6.12 22.97-22.73 44.81L908.46-83.54l-32 32ZM735.42-224.58q30.35-30.34 30.35-75.42t-30.35-75.42q-30.34-30.35-75.42-30.35t-75.42 30.35q-30.35 30.34-30.35 75.42t30.35 75.42q30.34 30.35 75.42 30.35t75.42-30.35ZM140-187.69v-75.93q0-32 15.96-54.73 15.96-22.73 45.5-38.19Q245.77-378 320.5-398.11q74.73-20.12 154.27-13.58-6.08 10.31-11.53 21.84-5.45 11.53-8.7 22.54-79.15-3.69-141 15.81-61.85 19.5-93.46 35.5-15.54 8.38-25.12 21.88-9.57 13.5-9.57 30.5v30.54h264.53q7.93 12 14.23 23.42 6.31 11.43 13.85 21.97H140Zm300-451.92Zm9.92 406.53Z", // person_search
+  reorg: "M612.85-130v-123.85H457.31v-407.3H347.77v127.3H90V-830h257.77v123.46h265.08V-830H870v296.15H612.85v-127.3H502.69v361.92h110.16v-127.31H870V-130H612.85ZM135.38-784.62v205.39-205.39Zm522.85 403.47v205.77-205.77Zm0-403.47v205.39-205.39Zm0 205.39h166.39v-205.39H658.23v205.39Zm0 403.85h166.39v-205.77H658.23v205.77ZM135.38-579.23h167.01v-205.39H135.38v205.39Z", // account_tree
+};
+const signItem = (p) => {
+  for (const key of ["icon", "problem", "action", "outcome"]) {
+    if (!p[key]) throw new Error(`content/problems.json: "${p.problem ?? "entry"}" is missing "${key}"`);
+  }
+  if (!signIcons[p.icon]) throw new Error(`content/problems.json: unknown icon "${p.icon}"`);
+  return `          <div class="sign-item">
+            <div class="sign-problem"><svg class="sign-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false"><path d="${signIcons[p.icon]}"/></svg><p><span class="sign-label">Problem </span>${escapeHtml(p.problem)}</p></div>
+            <div class="sign-action"><p><span class="sign-label">What I did </span>${escapeHtml(p.action)}</p></div>
+            <div class="sign-outcome"><p><span class="sign-label">Outcome </span>${escapeHtml(p.outcome)}</p></div>
+          </div>`;
+};
+const signsHtml = `<section class="problems">
+    <h2>${escapeHtml(problems.title)}</h2>
+    <div class="signs">
+${problems.groups
+  .map((g) => `      <div class="sign">
+        <h3 class="sign-gate"><span class="sign-gate-word">Gate</span> <span class="sign-gate-letter">${escapeHtml(g.gate)}</span> <span class="sign-gate-name">${escapeHtml(g.title)}</span></h3>
+        <div class="sign-body">
+          <div class="sign-cols sign-label" aria-hidden="true"><span>Problem</span><span>What I did</span><span>Outcome</span></div>
+${g.problems.map(signItem).join("\n")}
+        </div>
+      </div>`)
+  .join("\n")}
+    </div>
+  </section>`;
+
 // --- assemble ---
 const home = homeTemplate
   .replace("{{site_header}}", () => headerFor(""))
@@ -140,6 +178,7 @@ const home = homeTemplate
   .replace("{{stamp_data}}", () => stampData)
   .replace("{{passport}}", passport)
   .replace("{{hero}}", heroHtml)
+  .replace("{{problems}}", () => signsHtml)
   .replace("{{tickets}}", tickets.join("\n\n"))
   .replace("{{recommendations}}", recCards.join("\n\n"));
 
