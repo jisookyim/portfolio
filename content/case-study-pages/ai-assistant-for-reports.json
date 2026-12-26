@@ -3,12 +3,12 @@
   "cover_alt": "Two overlapping screens: the analytics home page and the full-screen AI Assistant chat creating a report.",
   "cover_width": 1943,
   "cover_height": 1375,
-  "summary": "Clients couldn’t get to their own analytics, so every report became a request to an already backlogged client team. I led design for an AI assistant that lets clients find, edit, and create reports just by asking. The key call was scoping it to reports, the one job most users did every week, instead of an assistant that tried to do everything.",
+  "summary": "Clients couldn’t get to their own analytics, so every report became a request to an already backlogged client team. I led design for an AI-driven report authoring experience that reduced manual support demands and improved client confidence and satisfaction.",
   "details": [
     {
       "label": "Role",
       "items": [
-        "Product design lead: set the design direction and scope for the AI assistant",
+        "Product design lead: Design direction and strategy",
         "Led 2 product designers, a content designer, and a researcher"
       ]
     },
@@ -48,7 +48,7 @@
         },
         {
           "type": "text",
-          "text": "The question I set for the team: how can AI help clients of every skill level get their analytics faster, while reducing the load on client teams?"
+          "text": "How could AI help clients of every skill level get their analytics faster, while reducing the load on client teams?"
         }
       ]
     },
@@ -60,30 +60,30 @@
           "items": [
             {
               "icon": "target",
-              "title": "Scope It to Reports",
+              "title": "Narrow Down the Scope",
               "text": [
-                "AI could touch every analytics task. I focused the assistant on the job users did most: finding, editing, and creating reports. That kept the first release valuable and buildable in a quarter."
+                "Focus on report capabilities: find, modify, create. This kept the first release buildable within the timeline."
               ]
             },
             {
               "icon": "chat",
-              "title": "Build for What’s Next",
+              "title": "Build for Scale",
               "text": [
-                "With the engineering lead, I chose a full-screen chat window from day one, so future dashboards and data visualizations wouldn’t force a redesign."
+                "Partnering with the engineering lead, I chose a full-screen chat window from day one, so future capabilities such as dashboards and data visualizations wouldn’t require a redesign."
               ]
             },
             {
               "icon": "eye",
-              "title": "Make AI Output Unmistakable",
+              "title": "Make AI Output Transparent",
               "text": [
                 "Anything the AI created or changed had to be instantly recognizable. That became the foundation for AI design patterns and chat voice and tone."
               ]
             },
             {
               "icon": "compare",
-              "title": "Be Honest About Limits",
+              "title": "Set Clear Expectations",
               "text": [
-                "Because the assistant only handled reports, the design shows clearly when users are choosing from set paths and when they can chat freely."
+                "The assistant only handled reports, so users needed to know when they had a set list of options and when they could chat freely."
               ]
             }
           ]
@@ -112,7 +112,7 @@
         },
         {
           "type": "text",
-          "text": "With the PM director and our researcher, I shaped the questions discovery needed to answer: how clients use analytics today, what drives their data needs, and where the friction is. We ran:"
+          "text": "With the PM director and our researcher, I shaped the questions discovery needed to answer: how clients use analytics today, what drives their data needs, and where the friction is. Research methods included:"
         },
         {
           "type": "list",
@@ -221,11 +221,11 @@
       ]
     },
     {
-      "heading": "Directing the Design",
+      "heading": "Design Direction",
       "blocks": [
         {
           "type": "text",
-          "text": "My designers explored the screens; I set the criteria each option had to meet, reviewed the work with them, and made the final calls with product and engineering. The user flows above were mine. Here’s how the key screens came together."
+          "text": "While my designers explored different concepts, I set the quality bar and made the final design decisions."
         },
         {
           "type": "subhead",
@@ -233,7 +233,7 @@
         },
         {
           "type": "text",
-          "text": "The bar I set: prominent, and clear about what the assistant could do before anyone clicked. Of the options my designers explored, a labeled button in the navigation met both; a floating icon hid its purpose and the Reports page hid the feature."
+          "text": "The entry point needed to be visually prominent and set expectations for what the assistant could do. I chose a button with clear text in the navigation, so users could access it from anywhere on the site."
         },
         {
           "type": "image",
@@ -248,7 +248,7 @@
         },
         {
           "type": "text",
-          "text": "Here the call came from the roadmap. Compact and side-panel windows couldn’t hold the dashboards and data visualizations coming next, so the engineering lead and I committed to a full takeover window rather than redesigning it in a later phase."
+          "text": "I ruled out the compact window because it was too cramped for multi-step interactions, and the side panel because it limited data visualizations. The full-screen window minimized distractions and could scale for future functionality."
         },
         {
           "type": "image",
@@ -263,7 +263,7 @@
         },
         {
           "type": "text",
-          "text": "I asked for one rule: users should never have to wonder whether the AI made something. We pushed past subtle options to a solid background with an icon and label, which set AI-generated content clearly apart from regular replies."
+          "text": "AI-generated content needed to look different from standard chat responses. I chose a solid background with an icon and label, as it would help users immediately recognize when content had been created or modified by AI."
         },
         {
           "type": "image",
@@ -278,7 +278,7 @@
         },
         {
           "type": "text",
-          "text": "I pushed the team to design for honesty: users needed to know when they were choosing from set paths and when they could ask anything, so the assistant never promised more than it could do."
+          "text": "As the AI assistant had functionality limited to reports, it was important to clearly indicate when users had finite paths to choose from, and where users could chat freely."
         },
         {
           "type": "image",
@@ -304,13 +304,13 @@
             {
               "icon": "star",
               "text": [
-                "Set to roll out to 350+ clients across 3 domains (Leaves, Health, Wealth)"
+                "Rolled out to 350+ clients across 3 domains (Leaves, Health, Wealth)"
               ]
             },
             {
               "icon": "trend",
               "text": [
-                "Increased client self-service and reduced ad-hoc client team requests"
+                "Reduced ad-hoc client team requests"
               ]
             },
             {
@@ -334,8 +334,8 @@
               "text": "AI can support countless analytics tasks. Saying no to most of them, and yes to reports, is what made the first release land."
             },
             {
-              "lead": "Structure builds trust",
-              "text": "Open-ended chat sounds freeing, but users trusted the assistant more when it was clear about what it could and couldn’t do."
+              "lead": "Structure vs. free-form conversation",
+              "text": "While the AI assistant supported conversational interactions, it was important to set user expectations around finite choices. Users needed to understand when they were navigating a limited set of options versus engaging in open-ended conversation with the assistant."
             }
           ]
         }
