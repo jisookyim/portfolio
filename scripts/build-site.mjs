@@ -243,12 +243,12 @@ const blockRenderers = {
     `<figure class="cs-media cs-gallery cs-wide"${b.columns ? ` style="--cols: ${b.columns.split(" ").map((c) => `minmax(0, ${c})`).join(" ")}"` : ""}>${b.items
       .map((i) => `<img src="${assetPath(i.src)}"${responsive(i.src, i.width, "(max-width: 600px) calc(100vw - 56px), min(calc(50vw - 150px), 416px)")} alt="${escapeHtml(i.alt)}" width="${i.width}" height="${i.height}" loading="lazy">`)
       .join("")}</figure>`,
-  // A video with no src yet shows its poster and a visible note.
+  // Videos load only when someone presses play. A video with no src yet shows its poster and a visible note.
   video: (b) =>
     !b.src && !b.poster
       ? `<figure class="cs-media cs-wide"><div class="cs-video-empty" role="img" aria-label="${escapeHtml(b.alt)}">${escapeHtml(b.note || "")}</div></figure>`
       : b.src
-      ? `<figure class="cs-media cs-wide"><video src="${assetPath(b.src)}" poster="${assetPath(b.poster)}" width="${b.width}" height="${b.height}" controls playsinline preload="metadata" aria-label="${escapeHtml(b.alt)}"></video></figure>`
+      ? `<figure class="cs-media cs-wide"><video src="${assetPath(b.src)}" poster="${assetPath(b.poster)}" width="${b.width}" height="${b.height}" controls playsinline preload="none" aria-label="${escapeHtml(b.alt)}"></video></figure>`
       : `<figure class="cs-media cs-wide"><img src="${assetPath(b.poster)}" alt="${escapeHtml(b.alt)}" width="${b.width}" height="${b.height}" loading="lazy"><figcaption>${escapeHtml(b.note || "")}</figcaption></figure>`,
   cards: (b) =>
     `<div class="cs-cards cs-wide">${b.items
