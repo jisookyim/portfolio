@@ -1,4 +1,4 @@
-/* Recommendation card: quote, divider, then headshot + name + title.
+/* Recommendation card: quote, divider, then a postage-stamp portrait + name + title.
    Layout follows the cards on the current Squarespace site; visuals follow DESIGN.md
    (square corners, black border, Archivo, base palette). Shared by every card. */
 
@@ -37,17 +37,35 @@
   border-top: 1px solid var(--ink);
 }
 
-.rec-avatar {
+/* the headshot is a postage stamp: perforated paper (mask cuts half-circles around the edge),
+   outlined with thin drop-shadows. Same method as .postage-paper in passport.css. */
+.rec-stamp {
   flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  transform: rotate(-3deg);
+  filter: drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink)) drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink));
+}
+.rec-stamp-paper {
+  --r: 3px;
+  display: block;
+  padding: 8px;
+  background: var(--paper);
+  -webkit-mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+}
+
+.rec-avatar {
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   display: grid;
   place-items: center;
   background: #ECECEC;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
