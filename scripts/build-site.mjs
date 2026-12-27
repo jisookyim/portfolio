@@ -485,7 +485,7 @@ const about = JSON.parse(read("content/about.json"));
 for (const key of ["title", "description", "sections", "photos"]) {
   if (!about[key]) throw new Error(`content/about.json: missing "${key}"`);
 }
-// Answers are plain text. [words](https://…) becomes a link that opens in a new tab, with the external link icon.
+// Answers are plain text; a blank line (\n\n) starts a new paragraph. [words](https://…) becomes a link that opens in a new tab, with the external link icon.
 // A word joiner after the link keeps any punctuation on the same line as the icon.
 const aboutIcon = externalIcon.replace(' class="lab-cta-icon"', "");
 const aboutText = (s) =>
@@ -515,7 +515,7 @@ const aboutPhotos = (page) =>
 // the opening "Why" gets a marker highlight
 const aboutQuestion = (s) => `<section class="about-qa">
           <h2>${escapeHtml(s.question).replace(/^Why\b/, '<span class="about-why">Why</span>')}</h2>
-          <p>${aboutText(s.answer)}</p>
+          ${s.answer.split("\n\n").map((t) => `<p>${aboutText(t)}</p>`).join("\n          ")}
         </section>`;
 const aboutValues = {
   title: escapeHtml(about.title),
