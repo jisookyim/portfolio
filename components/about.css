@@ -1,0 +1,37 @@
+/* About page: the questions on one white sheet on mint, then a gallery of polaroids. See DESIGN.md. */
+.about { padding-top: 48px; padding-bottom: 96px; }
+.about h1 { margin: 0 0 32px; font-size: 40px; font-weight: 500; font-stretch: 112%; line-height: 1.12; letter-spacing: -.025em; }
+.about-sheet { padding: 0 48px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; }
+.about-qa { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; padding: 40px 0; }
+.about-qa + .about-qa { border-top: 1px solid #aaa; }
+.about-qa h2 { margin: 0; font-size: 28px; }
+.about-qa p { margin: 0; max-width: 72ch; line-height: 1.65; }
+
+.about-link { color: var(--indigo); text-underline-offset: 3px; }
+.about-link:hover { text-decoration-thickness: 2px; }
+.about-link:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
+.about-link-end { white-space: nowrap; }
+.about-link svg { display: inline-block; width: .85em; height: .85em; margin-left: 4px; vertical-align: -.05em; }
+
+/* gallery of polaroids: square photo, wide bottom edge, caption in the postcard handwriting, a slight tilt */
+.about-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+.polaroid { margin: 0; padding: 14px 14px 0; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; transform: rotate(2deg); }
+.polaroid:nth-child(odd) { transform: rotate(-2deg); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.polaroid figcaption { padding: 12px 0 16px; font: 600 22px/1.15 Caveat, "Segoe Print", cursive; color: var(--indigo); text-align: center; text-wrap: balance; }
+.polaroid figcaption span { display: block; }
+
+@media (max-width: 1000px) {
+  .about h1 { font-size: 34px; }
+  .about-sheet { padding: 0 32px; }
+  .about-qa { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+  .about-gallery { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; }
+}
+@media (max-width: 600px) {
+  .about { padding-top: 32px; padding-bottom: 56px; }
+  .about h1 { font-size: 28px; margin-bottom: 24px; }
+  .about-sheet { padding: 0 20px; }
+  .about-qa { padding: 24px 0; }
+  .about-qa h2 { font-size: 24px; }
+  .about-gallery { grid-template-columns: minmax(0, 280px); margin-top: 48px; }
+}

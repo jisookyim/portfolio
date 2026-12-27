@@ -1,0 +1,60 @@
+{
+  "title": "About Me",
+  "description": "About Ji-Sook Yim, product design leader and mentor.",
+  "sections": [
+    {
+      "question": "Why am I passionate about product design?",
+      "answer": "🧩 I thrive in ambiguous environments where I get to dive into the challenge of gathering the knowns while exploring opportunities with the unknowns. I aim to define the “why” and “who” to ensure the experience is designed for the user while meeting business goals. Through design thinking workshops, user research, and competitive analysis, I lead my team to uncover the insights that will inform our design approach to solve the problem. I love the moment when something complicated finally makes sense, for my team and for the people using it. It’s the same reason I enjoy learning a language (where all those grammar rules start to “click” and I can hold a conversation!) and do jigsaw puzzles for fun (even one that’s all gold!)."
+    },
+    {
+      "question": "Why am I also interested in experiential?",
+      "answer": "💥 The boundaries of creativity and potential for emotional impact are endless when experiences break out of the confines of a computer or phone screen. I’m excited to bring my UX skills to the experiential world to create a connected, human-centric experience across physical and digital spaces."
+    },
+    {
+      "question": "Why is mentorship important to me?",
+      "answer": "🤝 I moved into UX nearly 8 years into my career, with no design experience. I started in UX research, and 6 months later I moved into UX design. Now I lead design strategy and manage a team of designers and researchers. I know how hard it is to change careers, so I love to pay it forward by helping others move into UX or product design. [Check out my mentees’ reviews](https://adplist.org/mentors/ji-sook-yim)!"
+    },
+    {
+      "question": "Why am I only about work?",
+      "answer": "🤓 I’m not! In my free time, I have plenty of nerdy hobbies: creating [piano covers](https://www.youtube.com/@JiSookYim), building LEGO and [jigsaw puzzles](https://www.instagram.com/last3puzzlepieces), traveling solo, and adding to my Swatch collection. I’m also studying 🇩🇪 German, 🇧🇷 Portuguese, and 🇮🇹 Italian, and keeping up with my 🇫🇷 French."
+    }
+  ],
+  "photos": [
+    {
+      "src": "assets/about/blue-wall.webp",
+      "width": 960,
+      "height": 1280,
+      "focus": "50% 75%",
+      "alt": "Ji-Sook in a patterned dress beside a bright blue wall with a green and red door",
+      "caption": "In front of Frida Kahlo’s Blue House",
+      "place": "Mexico City, Mexico"
+    },
+    {
+      "src": "assets/about/sculpture.webp",
+      "width": 960,
+      "height": 720,
+      "focus": "35% 50%",
+      "alt": "Ji-Sook standing in front of a giant orange and pink sculpture of a character’s head wearing goggles",
+      "caption": "Hebru Brantley’s Nevermore Park",
+      "place": "Chicago, IL"
+    },
+    {
+      "src": "assets/about/city-view.webp",
+      "width": 960,
+      "height": 720,
+      "focus": "10% 50%",
+      "alt": "Ji-Sook in a polka dot dress by a brick wall, with the city’s rooftops and green hills behind",
+      "caption": "Near the Buda Castle",
+      "place": "Budapest, Hungary"
+    },
+    {
+      "src": "assets/about/lego-car.webp",
+      "width": 960,
+      "height": 720,
+      "focus": "55% 50%",
+      "alt": "Finished blue LEGO sports car on a wooden table",
+      "caption": "Bugatti Chiron",
+      "place": "LEGO Technic Set"
+    }
+  ]
+}
