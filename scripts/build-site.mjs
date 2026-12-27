@@ -427,4 +427,48 @@ const labHtml = labTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
 fs.mkdirSync(path.join(root, "ai-lab"), { recursive: true });
 fs.writeFileSync(path.join(root, "ai-lab/index.html"), fingerprint(labHtml));
 
+// --- Resume page ---
+// content/resume.json becomes /resume/index.html using templates/resume.html and components/resume.css.
+const resumeTemplate = stripComment(read("templates/resume.html"));
+const resume = JSON.parse(read("content/resume.json"));
+for (const key of ["name", "headline", "summary", "contact", "experience", "education", "sidebar"]) {
+  if (!resume[key]) throw new Error(`content/resume.json: missing "${key}"`);
+}
+// Flags are decoration next to the language name: hidden from screen readers and kept on the same line as the name.
+const withFlags = (s) => escapeHtml(s).replace(/([\u{1F1E6}-\u{1F1FF}]{2}) /gu, '<span aria-hidden="true">$1</span>&nbsp;');
+// An item is plain text, or { text, href } with an optional link_text for the part of the text that is the link.
+const resumeItem = (item) => {
+  if (typeof item === "string") return withFlags(item);
+  const label = item.link_text ?? item.text;
+  const external = /^https?:/.test(item.href);
+  const link = `<a href="${escapeHtml(item.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(label)}${external ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
+  return escapeHtml(item.text).replace(escapeHtml(label), () => link);
+};
+const resumeList = (items) => `<ul class="resume-list">${items.map((x) => `<li>${resumeItem(x)}</li>`).join("")}</ul>`;
+// Date ranges ("June 2022 – Present") stay on one line, so on phones the whole range wraps together.
+const keepDates = (s) => escapeHtml(s).replace(/(?:[A-Z][a-z]+ )?\d{4} – (?:Present|(?:[A-Z][a-z]+ )?\d{4})/g, '<span class="resume-dates">$&</span>');
+const resumeEntry = (e) => `          <div class="resume-entry">
+            <h3>${escapeHtml(e.name)} <span class="resume-place">| ${escapeHtml(e.place)}</span></h3>
+${e.lines.map((l) => `            <p class="resume-line">${keepDates(l)}</p>`).join("\n")}${e.points ? `\n            <ul>${e.points.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : ""}${e.achievement ? `\n            <p class="resume-achievement"><strong>Achievement:</strong> ${escapeHtml(e.achievement)}</p>` : ""}
+          </div>`;
+const resumeValues = {
+  name: escapeHtml(resume.name),
+  headline: escapeHtml(resume.headline).replaceAll(" | ", "&nbsp;| "),
+  summary: withFlags(resume.summary),
+  contact: resumeList(resume.contact),
+  experience: resume.experience.map(resumeEntry).join("\n"),
+  education: resume.education.map(resumeEntry).join("\n"),
+  sidebar: resume.sidebar
+    .map((s) => `        <section>\n          <h2>${escapeHtml(s.title)}</h2>\n          ${resumeList(s.items)}\n        </section>`)
+    .join("\n"),
+  site_header: headerFor("../", "resume"),
+  site_footer: withRoot(siteFooter, "../"),
+};
+const resumeHtml = resumeTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (!(key in resumeValues)) throw new Error(`templates/resume.html: unknown placeholder "${key}"`);
+  return resumeValues[key];
+});
+fs.mkdirSync(path.join(root, "resume"), { recursive: true });
+fs.writeFileSync(path.join(root, "resume/index.html"), fingerprint(resumeHtml));
+
 console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s), AI Lab with ${labEntries.length} entr${labEntries.length === 1 ? "y" : "ies"}`);

@@ -19,7 +19,8 @@ This repository holds the portfolio website for Ji-Sook Yim (Product & UX Design
 - `content/case-study-pages/`: one JSON file per case study page (summary, details, sections made of reusable blocks). Each builds to `/<file-name>/index.html`; do not hand-edit those generated pages.
 - `components/site-header.html` and `site-footer.html`: the nav and footer shared by every page.
 - `content/ai-lab.json`: the AI Lab page (title, intro, arrival card and stamp wording, and one entry per experiment: title, type, source, cta_text, href, image). Builds to `/ai-lab/index.html` with `templates/ai-lab.html` and `components/ai-lab.css`; images live in `assets/ai-lab/`.
-- `scripts/build-site.mjs`: builds the homepage, case study pages and the AI Lab page.
+- `content/resume.json`: the Resume page. Builds to `/resume/index.html` with `templates/resume.html` and `components/resume.css`. Public, so keep private details out of it.
+- `scripts/build-site.mjs`: builds the homepage, case study pages, the AI Lab page and the Resume page.
 - `DESIGN.md`: the visual system.
 
 ## Components (required)

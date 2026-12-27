@@ -1,0 +1,47 @@
+/* Resume page: one white sheet on mint. Two columns on wide screens (work history left, details right),
+   one column on phones and small tablets, with contact details first. See DESIGN.md. */
+.resume { padding-top: 48px; padding-bottom: 96px; }
+.resume-sheet { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 48px; overflow-wrap: break-word; }
+.resume h1 { margin: 0; font-size: 48px; font-weight: 500; font-stretch: 112%; line-height: 1.02; letter-spacing: -.03em; color: var(--indigo); }
+.resume h2 { margin: 0 0 16px; font-size: 28px; }
+.resume h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.resume p { margin: 0; }
+.resume a { color: var(--indigo); text-underline-offset: 3px; }
+.resume a:hover { text-decoration-thickness: 2px; }
+.resume a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
+
+.resume-head { padding-bottom: 32px; border-bottom: 2px solid var(--ink); }
+.resume-head .resume-headline { margin-top: 16px; font-weight: 600; }
+.resume-head .resume-summary { margin-top: 16px; max-width: 80ch; }
+
+.resume-cols { display: grid; grid-template-columns: minmax(0, 1fr) 256px; grid-template-rows: auto 1fr; column-gap: 64px; row-gap: 40px; padding-top: 40px; }
+.resume-main { grid-column: 1; grid-row: 1 / span 2; }
+.resume-contact { grid-column: 2; grid-row: 1; }
+.resume-side { grid-column: 2; grid-row: 2; }
+.resume-main > section + section, .resume-side > section + section { margin-top: 40px; }
+
+.resume-entry + .resume-entry { margin-top: 32px; }
+.resume-place { font-weight: 400; }
+.resume-dates { white-space: nowrap; }
+.resume-entry ul { margin: 12px 0 0; padding-left: 20px; }
+.resume-entry li + li { margin-top: 8px; }
+.resume-entry .resume-achievement { margin-top: 16px; }
+
+.resume-list { list-style: none; margin: 0; padding: 0; }
+.resume-list li + li { margin-top: 8px; }
+/* links on their own line get a 32px-tall tap target, like the header */
+.resume-contact a { display: inline-flex; align-items: center; min-height: 32px; }
+.resume-contact .resume-list li + li { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .resume-sheet { padding: 32px; }
+  .resume-cols { display: block; padding-top: 32px; }
+  .resume-main, .resume-side { margin-top: 40px; }
+}
+@media (max-width: 600px) {
+  .resume { padding-top: 24px; padding-bottom: 56px; }
+  .resume-sheet { padding: 24px 20px; }
+  .resume h1 { font-size: 32px; }
+  .resume h2 { font-size: 24px; }
+  .resume-entry .resume-line { margin-top: 8px; }
+}
