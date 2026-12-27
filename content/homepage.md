@@ -43,7 +43,7 @@ I’m Ji-Sook, a product design leader and mentor. I’m also a language learnin
 
 ## Footer
 - Line: "Let’s plan your product’s next journey together." (Ji-Sook's wording)
-- Email: yim.jisook@gmail.com (mail icon)
+- Email: (see content/contact.json) (mail icon)
 - LinkedIn: https://www.linkedin.com/in/jisookyim/ (LinkedIn icon, opens in a new tab)
 
 ## Notes

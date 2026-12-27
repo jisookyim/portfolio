@@ -5,8 +5,7 @@
   "contact": [
     "Chicago, IL",
     {
-      "text": "yimjisook@gmail.com",
-      "href": "mailto:yimjisook@gmail.com"
+      "email": true
     },
     {
       "text": "LinkedIn",

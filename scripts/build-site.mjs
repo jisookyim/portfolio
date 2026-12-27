@@ -27,7 +27,13 @@ const boardingPass = stripComment(read("components/boarding-pass.html"));
 const homeTemplate = stripComment(read("templates/index.html"));
 const passport = stripComment(read("components/passport.html"));
 const siteHeader = stripComment(read("components/site-header.html")).trim();
-const siteFooter = stripComment(read("components/site-footer.html")).trim();
+// The email address comes from content/contact.json and is scrambled, so no page or file holds it as plain text.
+// components/email.js turns it back into a working link when the page opens.
+const { email } = JSON.parse(read("content/contact.json"));
+const emailCode = Buffer.from([...`${email.name}@${email.provider}.com`].reverse().join("")).toString("base64");
+const emailWords = `${email.name} at ${email.provider[0].toUpperCase()}${email.provider.slice(1)}`;
+const emailLink = (cls) => `<a${cls ? ` class="${cls}"` : ""} href="../contact/" data-email="${emailCode}" data-email-text>${emailWords}</a>`;
+const siteFooter = stripComment(read("components/site-footer.html")).trim().replace("{{email}}", emailCode);
 const withRoot = (html, rootPath) => html.replaceAll("{{root}}", rootPath);
 // The header for one page: root path filled in, and that page's nav link marked as the current page.
 const headerFor = (rootPath, current) => {
@@ -439,6 +445,7 @@ const withFlags = (s) => escapeHtml(s).replace(/([\u{1F1E6}-\u{1F1FF}]{2}) /gu, 
 // An item is plain text, or { text, href } with an optional link_text for the part of the text that is the link.
 const resumeItem = (item) => {
   if (typeof item === "string") return withFlags(item);
+  if (item.email) return emailLink();
   const label = item.link_text ?? item.text;
   const external = /^https?:/.test(item.href);
   const link = `<a href="${escapeHtml(item.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(label)}${external ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
@@ -511,5 +518,29 @@ const aboutHtml = aboutTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
 });
 fs.mkdirSync(path.join(root, "about"), { recursive: true });
 fs.writeFileSync(path.join(root, "about/index.html"), fingerprint(aboutHtml));
+
+// --- Contact page ---
+// content/contact.json becomes /contact/index.html using templates/contact.html and components/contact.css.
+const contactTemplate = stripComment(read("templates/contact.html"));
+const contact = JSON.parse(read("content/contact.json"));
+for (const key of ["title", "description", "intro", "email", "linkedin"]) {
+  if (!contact[key]) throw new Error(`content/contact.json: missing "${key}"`);
+}
+const contactValues = {
+  title: escapeHtml(contact.title),
+  description: escapeHtml(contact.description),
+  intro: escapeHtml(contact.intro),
+  email: emailCode,
+  email_link: emailLink("contact-link"),
+  linkedin: `<a class="contact-link" href="${escapeHtml(contact.linkedin.href)}" target="_blank" rel="noopener">${escapeHtml(contact.linkedin.text)}${aboutIcon}<span class="sr-only"> (opens in a new tab)</span></a>`,
+  site_header: headerFor("../", "contact"),
+  site_footer: withRoot(siteFooter, "../"),
+};
+const contactHtml = contactTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (!(key in contactValues)) throw new Error(`templates/contact.html: unknown placeholder "${key}"`);
+  return contactValues[key];
+});
+fs.mkdirSync(path.join(root, "contact"), { recursive: true });
+fs.writeFileSync(path.join(root, "contact/index.html"), fingerprint(contactHtml));
 
 console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s), AI Lab with ${labEntries.length} entr${labEntries.length === 1 ? "y" : "ies"}`);
