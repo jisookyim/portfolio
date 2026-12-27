@@ -21,7 +21,6 @@
   background: linear-gradient(90deg, transparent calc(50% - 36px), rgba(17, 17, 17, .04) calc(50% - 16px), rgba(17, 17, 17, .15) 50%, rgba(17, 17, 17, .04) calc(50% + 14px), transparent calc(50% + 32px));
 }
 .journal-page { display: flex; flex-direction: column; gap: 44px; min-width: 0; padding: 52px var(--pad) 56px; }
-.journal-ribbon { position: absolute; z-index: 3; left: calc(50% + 16px); bottom: -34px; width: 16px; height: 60px; background: var(--indigo); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
 
 /* ---------- questions and answers ---------- */
 .about-qa { --marker: var(--coral); }
