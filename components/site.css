@@ -15,7 +15,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: Archivo, Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -196,7 +196,7 @@ h2 {
 
   .intro { padding: 48px 0 40px; }
   .intro h1 { font-size: 38px; }
-  .lede { font-size: 17px; }
+  .lede { font-size: 16px; }
 
   .strengths { padding-bottom: 48px; gap: 20px; }
   .projects { padding-bottom: 64px; }

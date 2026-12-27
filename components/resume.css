@@ -4,7 +4,7 @@
 .resume-sheet { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 48px; overflow-wrap: break-word; }
 .resume h1 { margin: 0; font-size: 48px; font-weight: 500; font-stretch: 112%; line-height: 1.02; letter-spacing: -.03em; color: var(--indigo); }
 .resume h2 { margin: 0 0 16px; font-size: 28px; }
-.resume h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.resume h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
 .resume p { margin: 0; }
 .resume a { color: var(--indigo); text-underline-offset: 3px; }
 .resume a:hover { text-decoration-thickness: 2px; }
