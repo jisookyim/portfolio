@@ -93,8 +93,19 @@
   /* rules are inset inside the card padding, same as the passport */
   padding: 16px 0;
   border-top: 2px solid var(--ink);
-  border-bottom: 2px dashed var(--ink);
+  border-bottom: 2px solid transparent; /* holds the space for the dashed line below */
+  position: relative;
   align-self: start;
+}
+/* The dashed line sits on its own layer, so it is drawn once. As a plain border the browser redrew
+   every dash while the ticket tipped and the plane flew, and the dashes seemed to crawl. */
+.bp-route::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  border-bottom: 2px dashed var(--ink);
+  will-change: transform;
+  pointer-events: none;
 }
 
 /* row 3: the CTA sentence. A link when the case study page exists, plain text when not. */
@@ -142,11 +153,12 @@ a.bp-cta:focus-visible { outline: none; }
 .boarding-pass:has(a.bp-cta:hover),
 .boarding-pass:has(a.bp-cta:focus-visible) { transform: rotate(-.6deg); }
 
-/* the flight: leaves from the FROM side, lands next to TO, and stays there while hovered */
+/* the flight: leaves from the FROM side, lands next to TO, and stays there while hovered.
+   Only translate and opacity change, so nothing around the plane is redrawn. */
 @keyframes bp-fly {
-  0%   { left: 0;    translate: 0 -50%;     opacity: 0; }
+  0%   { translate: 0 -50%; opacity: 0; }
   15%  { opacity: 1; }
-  100% { left: 100%; translate: -100% -50%; opacity: 1; }
+  100% { translate: calc(100cqw - 100%) -50%; opacity: 1; }
 }
 
 /* reduced motion: keep the underline change, drop the movement */
@@ -196,12 +208,13 @@ a.bp-cta:focus-visible { outline: none; }
   min-width: 2em;
   font-size: 22px;
   color: var(--ink);
+  container-type: inline-size; /* lets the flight measure the runway (100cqw) */
 }
 .bp-arrow .plane {
   position: absolute;
   top: 50%;
-  left: 50%;
-  translate: -50% -50%;
+  left: 0;
+  translate: calc(50cqw - 50%) -50%;
 }
 
 @media (max-width: 600px) {
