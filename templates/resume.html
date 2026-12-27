@@ -1,0 +1,56 @@
+<!-- Resume page template. Do not edit resume/index.html; edit this file or content/resume.json, then run: node scripts/build-site.mjs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Ji-Sook Yim</title>
+<meta name="description" content="{{headline}}">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/site.css">
+<link rel="stylesheet" href="../components/theme-departure-board.css">
+<link rel="stylesheet" href="../components/cursor.css">
+<link rel="stylesheet" href="../components/resume.css">
+</head>
+<body>
+
+{{site_header}}
+
+<main class="page-width resume">
+  <article class="resume-sheet">
+    <header class="resume-head">
+      <h1>{{name}}</h1>
+      <p class="resume-headline">{{headline}}</p>
+      <p class="resume-summary">{{summary}}</p>
+    </header>
+    <div class="resume-cols">
+      <section class="resume-contact">
+        <h2>Contact</h2>
+        {{contact}}
+      </section>
+      <div class="resume-main">
+        <section>
+          <h2>Experience</h2>
+{{experience}}
+        </section>
+        <section>
+          <h2>Education</h2>
+{{education}}
+        </section>
+      </div>
+      <div class="resume-side">
+{{sidebar}}
+      </div>
+    </div>
+  </article>
+</main>
+
+{{site_footer}}
+
+<script src="../components/cursor.js" defer></script>
+</body>
+</html>

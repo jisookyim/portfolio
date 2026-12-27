@@ -1,0 +1,153 @@
+{
+  "name": "Ji-Sook Yim",
+  "headline": "Hands-On Product/UX Design Leader | Strategist | Manager | Mentor",
+  "summary": "Leads designers and researchers across 6 product verticals, setting the bar for design quality and processes at scale. Brings a system-driven approach to break down complexity and drive the product vision, drawing from 15+ years across research, design, strategy, and personal experience of language learning (🇩🇪 German B1, 🇫🇷 French B2) and jigsaw puzzling. Builds trust with product and engineering by aligning on the “why” and measurable outcomes. Growth-invested people manager and mentor who fosters a culture of curiosity, creativity, and critical thinking.",
+  "contact": [
+    "Chicago, IL",
+    {
+      "text": "yimjisook@gmail.com",
+      "href": "mailto:yimjisook@gmail.com"
+    },
+    {
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com/in/jisookyim/"
+    }
+  ],
+  "experience": [
+    {
+      "name": "Alight Solutions (B2B2C Human Resources)",
+      "place": "Chicago, IL",
+      "lines": [
+        "Product Design Lead, June 2022 – Present",
+        "Senior Product Designer, April 2019 – May 2022",
+        "Product Designer, September 2018 – April 2019"
+      ],
+      "points": [
+        "Served as a senior strategic partner to Product and Engineering to drive the product vision across 6 verticals, resulting in a 56% increase in product usage",
+        "Led the redesign of the design system, making client branding intentional from the component level up. Established governance across product teams and an external design partner, including a standard for defining and documenting components before development",
+        "Established a research process to ground strategy in real user feedback, increasing CSAT score by 4.9 percentage points, and repositioned a two-person research team to get involved earlier in product work",
+        "Built and led a team of designers across the US, UK, Spain, Mexico, and India, aligning designers to product squads for increased domain knowledge and resulting in 4 promotions",
+        "Fostered collaborative design culture by introducing weekly Design Office Hours and show-and-tells, leading to deeper product knowledge, tighter feedback loops, and reducing recurring meetings by 50%",
+        "As the first product designer on the team, led hands-on design for early versions of the benefits platform, from user research to usability testing, laying the foundation for adoption by 520+ clients across 35M users"
+      ],
+      "achievement": "Led design from concept to delivery for an AI-powered employer analytics platform, enabling clients to uncover insights 70% faster by integrating genAI report authoring, anomaly detection, and predictive analytics"
+    },
+    {
+      "name": "Gamut (Industrial Supplies Ecommerce Startup)",
+      "place": "Chicago, IL",
+      "lines": [
+        "User Experience Researcher, February 2018 – September 2018"
+      ],
+      "points": [
+        "Built and led user research strategy from the ground up by establishing a scalable research process, conducting qualitative studies while analyzing quantitative data, and enabled self-service by training 15+ merchandisers",
+        "Analyzed SessionCam recordings and Google Analytics, uncovering frictions in purchase flow that led to UX improvements in navigation and layouts across search, product listing, and product detail pages"
+      ],
+      "achievement": "Forged working relationship between UX and merchandising teams by accepting new UX role and presenting data-driven recommendations for merchandisers across 36 product categories"
+    },
+    {
+      "name": "Gamut (Industrial Supplies Ecommerce Startup)",
+      "place": "Chicago, IL",
+      "lines": [
+        "Merchandiser, August 2016 – February 2018"
+      ],
+      "points": [
+        "Developed product navigation and taxonomy strategy that improved product discoverability, with 37% increase of products to cart and 23% decrease in exit rates on category pages",
+        "Collaborated with Product Info, Content, and CGI teams to deliver accurate specs, copy, and visuals across 36K skus"
+      ],
+      "achievement": "Created merchandising strategy for Storage, Visual Communication, and Office Supplies categories, resulting in improved product data for 36K skus and $465K in revenue within 1 year"
+    },
+    {
+      "name": "Brady Corporation (Industrial Supplies Ecommerce)",
+      "place": "Chicago, IL",
+      "lines": [
+        "Digital Merchandiser, November 2013 – August 2016"
+      ],
+      "points": [
+        "Conducted customer interviews and analyzed support call data and survey feedback to understand purchase triggers, informing merchandising and content strategy across 7 key categories",
+        "Created guided selling experiences in collaboration with product managers, helping users navigate complex purchase decisions, increasing conversion by 9 percentage points"
+      ],
+      "achievement": "Created online pipe marker wizard that guided users with key specs, resulting in a conversion increase from 1.2% to 10% and $20,000 in revenue"
+    }
+  ],
+  "education": [
+    {
+      "name": "University of Chicago",
+      "place": "Chicago, IL, 2006 – 2010",
+      "lines": [
+        "Study Abroad: Chicago Center in Paris, June 2007 – August 2007"
+      ],
+      "points": [
+        "Bachelor of Arts: Psychology with Honors; Minor: French Language & Literature",
+        "Student Marshal 2009-2010 (highest honor conferred to UChicago undergraduates); Dean’s List 2006-2010",
+        "Cumulative GPA: 3.80/4.00"
+      ]
+    },
+    {
+      "name": "General Assembly: User Experience Design",
+      "place": "Chicago, IL",
+      "lines": [
+        "February 2018 – May 2018"
+      ]
+    }
+  ],
+  "sidebar": [
+    {
+      "title": "Skills",
+      "items": [
+        "Design leadership",
+        "People management",
+        "Design operations",
+        "Design systems & governance",
+        "AI-assisted design & prototyping",
+        "UX research & design",
+        "Accessibility",
+        "Workshop facilitation",
+        "Stakeholder management",
+        "Cross-functional collaboration",
+        "Culture building"
+      ]
+    },
+    {
+      "title": "Tools",
+      "items": [
+        "Figma, Figma Make, Claude, Miro, Jira"
+      ]
+    },
+    {
+      "title": "Mentorship",
+      "items": [
+        "ADPList (mentorship platform): 4,300+ mentorship minutes",
+        "SXSW (tech and design conference): Invited twice as an official mentor for the tech & AI track"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "English: Native",
+        "German: B1",
+        "French: B2",
+        "Italian: A1",
+        "Brazilian Portuguese: A1"
+      ]
+    },
+    {
+      "title": "Interests",
+      "items": [
+        "Solo travel: 20+ countries",
+        "Swatch watches: 70+ in collection",
+        {
+          "text": "Piano: YouTube channel of covers and compositions",
+          "link_text": "YouTube channel",
+          "href": "https://www.youtube.com/cookiemonkey1004"
+        },
+        "Jigsaw puzzles"
+      ]
+    },
+    {
+      "title": "References",
+      "items": [
+        "Available upon request."
+      ]
+    }
+  ]
+}
