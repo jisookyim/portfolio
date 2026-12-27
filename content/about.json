@@ -21,24 +21,27 @@
   ],
   "photos": [
     {
+      "spot": "page2-first",
       "src": "assets/about/blue-wall.webp",
       "width": 960,
       "height": 1280,
-      "focus": "50% 75%",
+      "focus": "60% 85%",
       "alt": "Ji-Sook in a patterned dress beside a bright blue wall with a green and red door",
       "caption": "In front of Frida Kahlo’s Blue House",
       "place": "Mexico City, Mexico"
     },
     {
-      "src": "assets/about/sculpture.webp",
-      "width": 960,
-      "height": 720,
-      "focus": "35% 50%",
-      "alt": "Ji-Sook standing in front of a giant orange and pink sculpture of a character’s head wearing goggles",
-      "caption": "Hebru Brantley’s Nevermore Park",
-      "place": "Chicago, IL"
+      "spot": "page2-feature",
+      "src": "assets/stamps/jigsaw-01.webp",
+      "width": 1000,
+      "height": 784,
+      "focus": "50% 50%",
+      "alt": "Finished all-gold jigsaw puzzle with pieces arranged in circles",
+      "caption": "Krypt Gold",
+      "place": "631 pieces"
     },
     {
+      "spot": "page2-second",
       "src": "assets/about/city-view.webp",
       "width": 960,
       "height": 720,
@@ -48,6 +51,17 @@
       "place": "Budapest, Hungary"
     },
     {
+      "spot": "page4-first",
+      "src": "assets/about/sculpture.webp",
+      "width": 960,
+      "height": 720,
+      "focus": "35% 50%",
+      "alt": "Ji-Sook standing in front of a giant orange and pink sculpture of a character’s head wearing goggles",
+      "caption": "Hebru Brantley’s Nevermore Park",
+      "place": "Chicago, IL"
+    },
+    {
+      "spot": "page4-second",
       "src": "assets/about/lego-car.webp",
       "width": 960,
       "height": 720,

@@ -21,13 +21,34 @@
 {{site_header}}
 
 <main class="page-width about">
-  <h1>{{title}}</h1>
-  <div class="about-sheet">
-{{sections}}
+  <div class="journal">
+    <div class="journal-spread">
+      <div class="journal-page">
+        <h1>{{title}}</h1>
+        {{question_1}}
+      </div>
+      <div class="journal-page">
+        <div class="journal-photos journal-photos-three">
+          {{photos_page_2}}
+        </div>
+      </div>
+    </div>
+    <span class="journal-ribbon" aria-hidden="true"></span>
   </div>
-  <section class="about-gallery" aria-label="Photos">
-    {{photos}}
-  </section>
+  <div class="journal">
+    <div class="journal-spread">
+      <div class="journal-page">
+        {{question_2}}
+        {{question_3}}
+      </div>
+      <div class="journal-page">
+        {{question_4}}
+        <div class="journal-photos journal-photos-two">
+          {{photos_page_4}}
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 {{site_footer}}

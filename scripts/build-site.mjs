@@ -496,19 +496,36 @@ const aboutText = (s) =>
       return `<a class="about-link" href="${href}" target="_blank" rel="noopener">${words.slice(0, cut)}<span class="about-link-end">${words.slice(cut)}${aboutIcon}</span><span class="sr-only"> (opens in a new tab)</span></a>&#8288;`;
     });
 const aboutPhoto = (ph) => {
-  for (const key of ["src", "alt", "caption"]) if (!ph[key]) throw new Error(`content/about.json: photo missing "${key}"`);
-  return `<figure class="polaroid"><img src="../${escapeHtml(ph.src)}" alt="${escapeHtml(ph.alt)}" width="${ph.width}" height="${ph.height}" style="object-position: ${escapeHtml(ph.focus ?? "50% 50%")}" loading="lazy"><figcaption><span>${escapeHtml(ph.caption)}</span>${ph.place ? `<span>${escapeHtml(ph.place)}</span>` : ""}</figcaption></figure>`;
+  for (const key of ["spot", "src", "alt", "caption"]) if (!ph[key]) throw new Error(`content/about.json: photo missing "${key}"`);
+  return `<figure class="polaroid polaroid-${escapeHtml(ph.spot)}">${tape().replace("lab-tape", "about-tape")}<img src="../${escapeHtml(ph.src)}" alt="${escapeHtml(ph.alt)}" width="${ph.width}" height="${ph.height}" style="object-position: ${escapeHtml(ph.focus ?? "50% 50%")}" loading="${ph.spot.startsWith("page2") ? "eager" : "lazy"}"><figcaption><span>${escapeHtml(ph.caption)}</span>${ph.place ? `<span>${escapeHtml(ph.place)}</span>` : ""}</figcaption></figure>`;
 };
+// The page is a journal: two open spreads, four pages. Page 1 has the title and question 1, page 2 photos,
+// page 3 questions 2 and 3, page 4 question 4 and photos. Each photo's "spot" says where it is taped.
+if (about.sections.length !== 4) throw new Error("content/about.json: the journal layout needs exactly 4 questions");
+const aboutSpots = ["page2-first", "page2-feature", "page2-second", "page4-first", "page4-second"];
+const aboutPhotos = (page) =>
+  aboutSpots
+    .filter((spot) => spot.startsWith(page))
+    .map((spot) => {
+      const ph = about.photos.find((x) => x.spot === spot);
+      if (!ph) throw new Error(`content/about.json: no photo for spot "${spot}"`);
+      return aboutPhoto(ph);
+    })
+    .join("\n          ");
+// the opening "Why" gets a marker highlight
+const aboutQuestion = (s) => `<section class="about-qa">
+          <h2>${escapeHtml(s.question).replace(/^Why\b/, '<span class="about-why">Why</span>')}</h2>
+          <p>${aboutText(s.answer)}</p>
+        </section>`;
 const aboutValues = {
   title: escapeHtml(about.title),
   description: escapeHtml(about.description),
-  sections: about.sections
-    .map((s) => `    <section class="about-qa">
-      <h2>${escapeHtml(s.question)}</h2>
-      <p>${aboutText(s.answer)}</p>
-    </section>`)
-    .join("\n"),
-  photos: about.photos.map(aboutPhoto).join("\n    "),
+  question_1: aboutQuestion(about.sections[0]),
+  question_2: aboutQuestion(about.sections[1]),
+  question_3: aboutQuestion(about.sections[2]),
+  question_4: aboutQuestion(about.sections[3]),
+  photos_page_2: aboutPhotos("page2"),
+  photos_page_4: aboutPhotos("page4"),
   site_header: headerFor("../", "about"),
   site_footer: withRoot(siteFooter, "../"),
 };
