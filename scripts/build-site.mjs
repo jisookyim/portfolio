@@ -471,4 +471,45 @@ const resumeHtml = resumeTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
 fs.mkdirSync(path.join(root, "resume"), { recursive: true });
 fs.writeFileSync(path.join(root, "resume/index.html"), fingerprint(resumeHtml));
 
+// --- About page ---
+// content/about.json becomes /about/index.html using templates/about.html and components/about.css.
+const aboutTemplate = stripComment(read("templates/about.html"));
+const about = JSON.parse(read("content/about.json"));
+for (const key of ["title", "description", "sections", "photos"]) {
+  if (!about[key]) throw new Error(`content/about.json: missing "${key}"`);
+}
+// Answers are plain text. [words](https://…) becomes a link that opens in a new tab, with the external link icon.
+// A word joiner after the link keeps any punctuation on the same line as the icon.
+const aboutIcon = externalIcon.replace(' class="lab-cta-icon"', "");
+const aboutText = (s) =>
+  withFlags(s)
+    .replace(/^(\p{Extended_Pictographic}) /u, '<span aria-hidden="true">$1</span> ')
+    .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (_, words, href) => {
+      const cut = words.lastIndexOf(" ") + 1;
+      return `<a class="about-link" href="${href}" target="_blank" rel="noopener">${words.slice(0, cut)}<span class="about-link-end">${words.slice(cut)}${aboutIcon}</span><span class="sr-only"> (opens in a new tab)</span></a>&#8288;`;
+    });
+const aboutPhoto = (ph) => {
+  for (const key of ["src", "alt", "caption"]) if (!ph[key]) throw new Error(`content/about.json: photo missing "${key}"`);
+  return `<figure class="polaroid"><img src="../${escapeHtml(ph.src)}" alt="${escapeHtml(ph.alt)}" width="${ph.width}" height="${ph.height}" style="object-position: ${escapeHtml(ph.focus ?? "50% 50%")}" loading="lazy"><figcaption><span>${escapeHtml(ph.caption)}</span>${ph.place ? `<span>${escapeHtml(ph.place)}</span>` : ""}</figcaption></figure>`;
+};
+const aboutValues = {
+  title: escapeHtml(about.title),
+  description: escapeHtml(about.description),
+  sections: about.sections
+    .map((s) => `    <section class="about-qa">
+      <h2>${escapeHtml(s.question)}</h2>
+      <p>${aboutText(s.answer)}</p>
+    </section>`)
+    .join("\n"),
+  photos: about.photos.map(aboutPhoto).join("\n    "),
+  site_header: headerFor("../", "about"),
+  site_footer: withRoot(siteFooter, "../"),
+};
+const aboutHtml = aboutTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (!(key in aboutValues)) throw new Error(`templates/about.html: unknown placeholder "${key}"`);
+  return aboutValues[key];
+});
+fs.mkdirSync(path.join(root, "about"), { recursive: true });
+fs.writeFileSync(path.join(root, "about/index.html"), fingerprint(aboutHtml));
+
 console.log(`built index.html: hero with ${hero.pairs.length} pair(s), ${files.length} boarding pass card(s), ${recFiles.length} recommendation card(s), ${pageFiles.length} case study page(s), AI Lab with ${labEntries.length} entr${labEntries.length === 1 ? "y" : "ies"}`);
