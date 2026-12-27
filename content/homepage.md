@@ -7,7 +7,7 @@ Source: current Squarespace homepage (jisookyim.com). Wording kept as-is for now
 - Nav: AI Lab, Resume, About, Contact
 
 ## Intro (Ji-Sook's own wording, keep as written)
-I’m Ji-Sook, a product design leader and mentor. I’m also a language learning enthusiast (~B1-B2 in 🇩🇪🇫🇷, dabbling in 🇮🇹🇧🇷) with a modest 🇨🇭 Swatch collection who likes to navigate ambiguity to solve both jigsaw puzzles and product/UX problems. I’m on a mission to uncover the “why”, “who”, and insights to create meaningful human experiences.
+I’m Ji-Sook, a product design leader and mentor. I’m also a language learning enthusiast (🇩🇪 B1, 🇫🇷 B2, dabbling in 🇮🇹🇧🇷) with a modest 🇨🇭 Swatch collection who likes to navigate ambiguity to solve both jigsaw puzzles and product/UX problems. I’m on a mission to uncover the “why”, “who”, and insights to create meaningful human experiences.
 
 ## Hero (From → To cycle)
 - Pairs live in `content/hero.json`.
