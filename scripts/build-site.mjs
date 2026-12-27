@@ -248,7 +248,7 @@ const blockRenderers = {
     !b.src && !b.poster
       ? `<figure class="cs-media cs-wide"><div class="cs-video-empty" role="img" aria-label="${escapeHtml(b.alt)}">${escapeHtml(b.note || "")}</div></figure>`
       : b.src
-      ? `<figure class="cs-media cs-wide"><video src="${assetPath(b.src)}" poster="${assetPath(b.poster)}" width="${b.width}" height="${b.height}" controls playsinline preload="none" aria-label="${escapeHtml(b.alt)}"></video></figure>`
+      ? `<figure class="cs-media cs-wide${b.portrait ? " cs-media--portrait" : ""}"><video src="${assetPath(b.src)}" poster="${assetPath(b.poster)}" width="${b.width}" height="${b.height}"${b.portrait ? ` style="width: ${b.width}px"` : ""} controls playsinline preload="none" aria-label="${escapeHtml(b.alt)}"></video></figure>`
       : `<figure class="cs-media cs-wide"><img src="${assetPath(b.poster)}" alt="${escapeHtml(b.alt)}" width="${b.width}" height="${b.height}" loading="lazy"><figcaption>${escapeHtml(b.note || "")}</figcaption></figure>`,
   cards: (b) =>
     `<div class="cs-cards cs-wide">${b.items

@@ -3,20 +3,20 @@
   "cover_alt": "The personalized homepage on a tablet and a phone, with a greeting for Carlos, a 5-year service message, and an action plan.",
   "cover_width": 1657,
   "cover_height": 1080,
-  "summary": "Ahead of an HR tech company’s annual sales kickoff, executive leadership recognized the need for a major redesign to our flagship product, the employee benefits portal. Clients had expressed dissatisfaction with the portal over the past year, citing a lack of personalization and employee difficulty in finding the information they needed.",
+  "summary": "Ahead of an HR tech company’s annual sales kickoff, executive leadership recognized the need for a major redesign of its flagship product, the employee benefits portal. Clients had expressed dissatisfaction over the past year, citing a lack of personalization and employees’ difficulty finding the information they needed. I owned the design strategy for the homepage and aligned designers across workstreams on a more personalized experience.",
   "details": [
     {
       "label": "Role",
       "items": [
         "Product design lead: Design direction and strategy for the homepage",
-        "Guidance for 2 product designers and 1 content designer"
+        "Guided 2 product designers and 1 content designer"
       ]
     },
     {
       "label": "Team",
       "items": [
-        "Core: 2 product designers, 1 content designer, 1 director of product management, 2 user researchers",
-        "Peripheral: 4 product design leads and seniors, 4 product managers"
+        "Core: 2 senior product designers, 1 content designer, 1 director of product management, 2 user researchers",
+        "Peripheral: 4 junior and mid-level designers, 4 product managers"
       ]
     },
     {
@@ -28,32 +28,32 @@
   ],
   "sections": [
     {
-      "heading": "Problem",
+      "heading": "The Challenge",
       "blocks": [
         {
           "type": "text",
-          "text": "User surveys consistently revealed low satisfaction due to a common issue: users struggled to find what they needed. The homepage lacked content hierarchy and had become a link farm, due to:"
+          "text": "User surveys consistently revealed low satisfaction because users struggled to find what they needed. The homepage lacked content hierarchy and had become a link farm, due to:"
         },
         {
           "type": "list",
           "items": [
-            "Past decisions made by the organization’s domain owners, who vied for homepage visibility, with owners carrying the loudest voice dominating the page",
-            "Lack of distinct definition and guidelines for each content section",
-            "No dedicated section for client content, resulting in clients forcing their content in multiple areas"
+            "Domain owners competing for homepage visibility, with the loudest voices dominating the page",
+            "No clear definition or guidelines for each content section",
+            "No dedicated section for client content, so clients forced their content into multiple areas"
           ]
         },
         {
           "type": "text",
-          "text": "Additionally, on the employer side, site engagement remained low despite significant spending on employee benefits. Employees typically visited the site only for major events such as annual enrollment. Employers also struggle with retention rates due to their employees feeling a lack of sense of belonging in their organization."
+          "text": "For employers, site engagement remained low despite significant spending on employee benefits. Employees typically visited the site only for major events such as annual enrollment. Employers also struggled with retention because employees didn’t feel a sense of belonging in their organization."
         }
       ]
     },
     {
-      "heading": "Solution",
+      "heading": "Key Decisions",
       "blocks": [
         {
           "type": "text",
-          "text": "If an employee only has 5 minutes to spend on the site, how might we help focus their attention on the things they need to accomplish, while proactively surfacing content to optimize their benefits utilization?"
+          "text": "I focused the redesign on one question: if an employee only has 5 minutes to spend on the site, how can the homepage focus their attention on what they need to accomplish, while proactively surfacing content to help them make the most of their benefits?"
         },
         {
           "type": "cards",
@@ -62,63 +62,62 @@
               "icon": "checklist",
               "title": "Action Plan",
               "text": [
-                "Create a single section for personalized, actionable items that include must-dos and should-dos"
+                "A single section for personalized, actionable items, including must-dos and should-dos"
               ]
             },
             {
               "icon": "eye",
               "title": "Contextual Actions",
               "text": [
-                "Show actionable items in context with relevant, “at-a-glance” content"
+                "Actionable items shown in context with relevant, “at-a-glance” content"
               ]
             },
             {
               "icon": "sparkle",
               "title": "Simplification",
               "text": [
-                "Consolidate redundant sections, and be deliberate in page hierarchy with must-dos, should-dos, and could-dos"
+                "Fewer redundant sections, with a deliberate page hierarchy of must-dos, should-dos, and could-dos"
               ]
             }
           ]
         },
         {
           "type": "subhead",
-          "text": "Desktop Prototype"
+          "text": "The Experience: Desktop"
         },
         {
           "type": "video",
-          "src": "",
-          "width": 1400,
-          "height": 788,
-          "alt": "Desktop prototype still: the homepage greeting, action plan progress, and top actions.",
-          "note": "Desktop prototype video to add",
-          "poster": "assets/case-studies/personalized-guidance/desktop-poster.webp"
+          "src": "assets/case-studies/personalized-guidance/homepage-desktop.mp4",
+          "poster": "assets/case-studies/personalized-guidance/homepage-desktop-poster.jpg",
+          "width": 1484,
+          "height": 1080,
+          "alt": "Silent 14-second video: on the desktop homepage, an employee opens a menu on a top action, views their account summary highlights, opens the full Account Summary page, then scrolls through recommended programs and employer content."
         },
         {
           "type": "subhead",
-          "text": "Mobile Responsive Prototype"
+          "text": "The Experience: Mobile"
         },
         {
           "type": "video",
-          "src": "",
-          "width": 1400,
-          "height": 788,
-          "alt": "Mobile prototype still: the action plan with a menu open on a top action card.",
-          "note": "Mobile prototype video to add",
-          "poster": "assets/case-studies/personalized-guidance/mobile-poster.webp"
+          "src": "assets/case-studies/personalized-guidance/homepage-mobile.mp4",
+          "poster": "assets/case-studies/personalized-guidance/homepage-mobile-poster.jpg",
+          "width": 284,
+          "height": 720,
+          "portrait": true,
+          "alt": "Silent 19-second video: on the mobile homepage, an employee opens a menu on a top action, switches from the Action plan tab to the Account summary tab, opens the full Account Summary page, then scrolls through recommended programs and employer content."
         }
       ]
     },
     {
-      "heading": "Process",
+      "heading": "How I Led",
       "blocks": [
         {
           "type": "subhead",
-          "text": "Gather Pain Points"
+          "text": "Gathering Pain Points"
         },
         {
           "type": "text",
-          "text": "I worked with the Product Management team to collect user and client feedback, analyzed clients’ page configurations, and reviewed site analytics. Key themes from the original design:"
+          "text": "I worked with the Product Management team to collect user and client feedback, analyze clients’ page configurations, and review site analytics. Key themes from the original design:"
         },
         {
           "type": "list",
@@ -156,7 +155,7 @@
         },
         {
           "type": "text",
-          "text": "To get into the mindset of our target user, I created and led a user journey activity with our core team, and as a result, we gained a shared understanding for the homepage’s objectives (must-do, should-do, could-do) based on user triggers (external and internal)."
+          "text": "To get the core team into the mindset of the target user, I created and led a user journey activity. It gave the team a shared understanding of the homepage’s objectives (must-do, should-do, could-do) based on external and internal user triggers."
         },
         {
           "type": "text",
@@ -165,9 +164,9 @@
         {
           "type": "list",
           "items": [
-            "Complacent with status quo",
+            "Complacent with the status quo",
             "Wants to spend minimal time on HR decisions",
-            "Will engage only if personal value or outcome is clear",
+            "Will engage only if the personal value or outcome is clear",
             "Frustrated by complex processes"
           ]
         },
@@ -191,11 +190,11 @@
         },
         {
           "type": "subhead",
-          "text": "Breadboarding"
+          "text": "Connecting the Workstreams"
         },
         {
           "type": "text",
-          "text": "After seeing intersections with workstreams outside of homepage, I initiated a breadboarding activity with 4 designers overseeing each workstream to assess the scope of the overlaps. I chose the breadboarding activity over a user flow to keep key features and user tasks at a high level."
+          "text": "After seeing the homepage overlap with other workstreams, I initiated a breadboarding activity with the 4 designers overseeing them to assess the scope. I chose breadboarding over a user flow to keep key features and user tasks at a high level."
         },
         {
           "type": "text",
@@ -204,9 +203,9 @@
         {
           "type": "list",
           "items": [
-            "Established the insight that all workstreams are interconnected to form a cohesive ecosystem",
-            "Helped break down silos within Product Management team",
-            "Defined the essential categories of actionable content for homepage"
+            "Showed how all the workstreams were interconnected",
+            "Helped break down silos within the Product Management team",
+            "Defined the essential categories of actionable content for the homepage"
           ]
         },
         {
@@ -215,15 +214,37 @@
           "width": 2146,
           "height": 1722,
           "alt": "Breadboarding diagram connecting sticky notes across workstreams."
+        },
+        {
+          "type": "subhead",
+          "text": "Prioritizing the Core Offering"
+        },
+        {
+          "type": "text",
+          "text": "The company’s many services affected content throughout the site, but there was no central documentation of offerings by revenue and participant volume."
+        },
+        {
+          "type": "text",
+          "text": "I stressed the importance of solving for 80% of clients, which led product managers to create that documentation. It informed the decision to prioritize the core offering (comprehensive health, wealth, and wellbeing), followed by secondary services the company wanted to strengthen."
+        },
+        {
+          "type": "image",
+          "src": "assets/case-studies/personalized-guidance/client-service.webp",
+          "width": 888,
+          "height": 495,
+          "alt": "Treemap chart of client offerings, with labels blurred for confidentiality.",
+          "caption": "Client offering breakdown (labels blurred for confidentiality)",
+          "portrait": true,
+          "max_width": 888
         }
       ]
     },
     {
-      "heading": "Design Iterations",
+      "heading": "Design Direction",
       "blocks": [
         {
           "type": "text",
-          "text": "The primary homepage POV began with a content hierarchy of must-dos, should-dos, and could-dos to guide users on priority of actions. Through user research and stakeholder feedback, the final design streamlined key actionable items into a single section."
+          "text": "The first wireframe separated must-dos, should-dos, and could-dos to guide users on the priority of actions. Users were overwhelmed by the separate sections, and stakeholders were concerned that recommended actions would be overlooked. Based on that feedback, the final design streamlined key actions into a single section."
         },
         {
           "type": "image",
@@ -240,22 +261,14 @@
           "height": 2305,
           "alt": "Final design annotated: a simplified Action Plan, a highlighted progress tracker, a minimized account summary, and a dedicated client content section.",
           "label": "Final Design"
-        }
-      ]
-    },
-    {
-      "heading": "Challenges & Insights",
-      "blocks": [
+        },
         {
           "type": "subhead",
           "text": "Action Plan"
         },
         {
-          "type": "list",
-          "items": [
-            "Actionable content was scattered across multiple repositories, resulting in users seeing duplicate content",
-            "Proposed a single area for action items, which underlined the business need to consolidate content into a single repository to prevent further tech debt"
-          ]
+          "type": "text",
+          "text": "Actionable content was scattered across multiple repositories, so users saw duplicate content. I proposed a single area for action items, which underlined the business need to consolidate content into one repository and prevent further tech debt."
         },
         {
           "type": "image",
@@ -271,11 +284,8 @@
           "text": "Compact Account Data Cards"
         },
         {
-          "type": "list",
-          "items": [
-            "On average, users had 15 account data cards and they cared about only a handful of those cards",
-            "To make better use of page real estate, the “highlights” of top 3 data cards appeared on the homepage, and the full data cards appeared on a separate page with a more compact design to afford more info density and reduce unnecessary scrolling"
-          ]
+          "type": "text",
+          "text": "On average, users had 15 account data cards, but cared about only a handful of them. The homepage now highlights the top 3 cards. The full set is on a separate page, with a more compact design that reduces unnecessary scrolling."
         },
         {
           "type": "image",
@@ -291,11 +301,8 @@
           "text": "Contextual Actions"
         },
         {
-          "type": "list",
-          "items": [
-            "Product team was concerned with removal of the “Quick Actions” left rail",
-            "Research showed that clients were using left rail as a workaround for poor information architecture, and these links were easily embedded in context with account data"
-          ]
+          "type": "text",
+          "text": "The product team was concerned about removing the “Quick Actions” left rail. Research showed that clients were using it as a workaround for poor information architecture, and that the links could easily be embedded in context with account data."
         },
         {
           "type": "image",
@@ -305,27 +312,6 @@
           "alt": "A 401(k) card with a contextual menu: view details, manage investments, and manage contributions.",
           "portrait": true,
           "max_width": 464
-        },
-        {
-          "type": "subhead",
-          "text": "Client Service Documentation"
-        },
-        {
-          "type": "list",
-          "items": [
-            "The company has many services which affect types of content throughout the site, but there was no centralized documentation of offerings broken down by revenue and participant volume",
-            "After I stressed the importance of solving for the 80% of clients, product managers created central documentation, which informed our approach to prioritize our core offering (comprehensive health, wealth and wellbeing), followed by secondary services that the company wants to strengthen"
-          ]
-        },
-        {
-          "type": "image",
-          "src": "assets/case-studies/personalized-guidance/client-service.webp",
-          "width": 888,
-          "height": 495,
-          "alt": "Treemap chart of client offerings, with labels blurred for confidentiality.",
-          "caption": "Client offering breakdown (labels blurred for confidentiality)",
-          "portrait": true,
-          "max_width": 888
         }
       ]
     },
@@ -333,34 +319,30 @@
       "heading": "Impact",
       "blocks": [
         {
-          "type": "text",
-          "text": "This project not only resulted in an improved design and product output, but it also sparked new initiatives to reduce tech debt. Additionally, processes from the project served as an example for other teams to embrace a more collaborative, data-driven approach."
-        },
-        {
           "type": "cards",
           "items": [
             {
+              "icon": "trend",
+              "text": [
+                "Over 500 clients are eligible for the new personalized guidance experience"
+              ]
+            },
+            {
               "icon": "star",
               "text": [
-                "The design presentation at the sales kickoff positioned the product & design team as thought leaders within the company, and set the tone and direction for the sales team"
+                "The design presentation at the sales kickoff positioned the product and design team as thought leaders within the company, and set the direction for the sales team"
               ]
             },
             {
               "icon": "people",
               "text": [
-                "The design process broke down silos within the Product Management team, and established process of starting all projects with client and user feedback and analytics"
+                "Established a process of starting all projects with client feedback, user feedback, and analytics, which served as an example for other teams"
               ]
             },
             {
               "icon": "bulb",
               "text": [
-                "The design concept surfaced need to reassess the site’s information architecture and content inventory, resulting in product managers prioritizing these initiatives"
-              ]
-            },
-            {
-              "icon": "trend",
-              "text": [
-                "Over 500 clients are eligible for new personalized guidance experience"
+                "Surfaced the need to reassess the site’s information architecture and content inventory, which led product managers to prioritize both"
               ]
             }
           ]
@@ -368,14 +350,23 @@
       ]
     },
     {
-      "heading": "Key Learnings",
+      "heading": "What I Learned",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Guide designers to design with best hypotheses based on limited knowns, while constantly raising questions and surfacing gaps to product team. This helped product team understand the value of data informing design",
-            "Design for an 11-star experience so that a scaled down design will still have an excellent experience, and also help other teams see what’s possible",
-            "Ask multiple layers of “why” to truly understand the root pain point"
+            {
+              "lead": "Start with the best hypothesis",
+              "text": "There were a lot of unknowns early on. I learned to guide designers to work from their best hypotheses while raising questions and surfacing gaps, which helped the product team see the value of data in informing design."
+            },
+            {
+              "lead": "Design for an 11-star experience",
+              "text": "Starting with the ideal homepage meant a scaled-down version could still be an excellent experience. It also helped other teams see what was possible."
+            },
+            {
+              "lead": "Ask multiple layers of “why”",
+              "text": "Clients depended on the left rail, so it would have been easy to keep it. Asking why they needed it helped me understand the root pain point."
+            }
           ]
         }
       ]
