@@ -37,7 +37,7 @@ const siteFooter = stripComment(read("components/site-footer.html")).trim().repl
 const withRoot = (html, rootPath) => html.replaceAll("{{root}}", rootPath);
 // The header for one page: root path filled in, and that page's nav link marked as the current page.
 const headerFor = (rootPath, current) => {
-  const html = withRoot(siteHeader, rootPath);
+  const html = withRoot(siteHeader, rootPath).replaceAll("{{home}}", rootPath || "./");
   return current ? html.replace(`data-nav="${current}"`, `data-nav="${current}" aria-current="page"`) : html;
 };
 
