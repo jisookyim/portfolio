@@ -20,7 +20,7 @@ This repository holds the portfolio website for Ji-Sook Yim (Product & UX Design
 - `components/site-header.html` and `site-footer.html`: the nav and footer shared by every page.
 - `content/ai-lab.json`: the AI Lab page (title, intro, arrival card and stamp wording, and one entry per experiment: title, type, source, cta_text, href, image). Builds to `/ai-lab/index.html` with `templates/ai-lab.html` and `components/ai-lab.css`; images live in `assets/ai-lab/`.
 - `content/resume.json`: the Resume page. Builds to `/resume/index.html` with `templates/resume.html` and `components/resume.css`. Public, so keep private details out of it.
-- `content/about.json`: the About page (questions, answers, polaroid photos and captions). Builds to `/about/index.html` with `templates/about.html` and `components/about.css`; photos live in `assets/about/`.
+- `content/about.json`: the About page journal (exactly four questions and answers, plus five taped photos; each photo's `spot` says which page and position it goes in). Builds to `/about/index.html` with `templates/about.html` and `components/about.css`; photos live in `assets/about/`, except the gold puzzle, which is shared with the homepage (`assets/stamps/`).
 - `content/contact.json`: the Contact page. Builds to `/contact/index.html` with `templates/contact.html` and `components/contact.css`.
 - `scripts/build-site.mjs`: builds the homepage, case study pages, the AI Lab page, the Resume page, the About page and the Contact page.
 - `DESIGN.md`: the visual system.
