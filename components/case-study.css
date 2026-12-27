@@ -56,7 +56,7 @@ body.cs-page { background: var(--mist); }
 }
 .cs-v { margin: 0; font-size: 22px; font-weight: 500; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.015em; }
 .cs-plane { font-size: 22px; }
-.cs-summary { max-width: 40em; margin: 24px 0 0; font-size: 18px; line-height: 1.55; }
+.cs-summary { max-width: 40em; margin: 24px 0 0; font-size: 16px; line-height: 1.55; }
 
 .cs-stub {
   display: flex;
@@ -116,7 +116,7 @@ body.cs-page { background: var(--mist); }
 /* type steps */
 .cs-content > * { margin-top: 20px; margin-bottom: 0; }
 .cs-content > :first-child { margin-top: 0; }
-.cs-content p, .cs-content li { max-width: 44em; color: var(--ink); font-size: 18px; line-height: 1.65; }
+.cs-content p, .cs-content li { max-width: 44em; color: var(--ink); font-size: 16px; line-height: 1.65; }
 .cs-content strong { color: var(--ink); font-weight: 600; }
 .cs-content > h3 {
   margin-top: 88px;
@@ -230,7 +230,6 @@ body.cs-page { background: var(--mist); }
   .cs-route { gap: 10px; padding: 12px 0; }
   .cs-v, .cs-plane { font-size: 18px; }
   .cs-v { font-stretch: 100%; }
-  .cs-summary { font-size: 16px; }
   .cs-stub { padding: 20px 18px; }
   .cs-cover { margin-top: 16px; }
   .cs-cover--cutout { margin-top: 28px; }
@@ -239,7 +238,6 @@ body.cs-page { background: var(--mist); }
   .cs-section { padding: 56px 0; }
   .cs-section + .cs-section .cs-grid { padding-top: 56px; }
   .cs-grid > .cs-label { font-size: 11px; }
-  .cs-content p, .cs-content li { font-size: 16px; }
   .cs-content > h3 { margin-top: 56px; font-size: 28px; }
   .cs-content > .cs-media, .cs-content > h3 + .cs-media,
   .cs-content > .cs-cards, .cs-content > h3 + .cs-cards { margin-top: 24px; }
