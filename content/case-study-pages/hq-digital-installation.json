@@ -71,11 +71,12 @@
           ]
         },
         {
-          "type": "image",
-          "src": "assets/case-studies/hq-digital-installation/wall-video-poster.webp",
-          "width": 1400,
-          "height": 788,
-          "alt": "The digital wall in the HQ lobby, with colorful ambient shapes and content panels."
+          "type": "video",
+          "src": "assets/case-studies/hq-digital-installation/digital-wall.mp4",
+          "poster": "assets/case-studies/hq-digital-installation/digital-wall-poster.jpg",
+          "width": 1600,
+          "height": 900,
+          "alt": "Silent 5-second video: the digital wall wraps a corner of the HQ lobby, with colors flowing across it and clusters of data shapes drifting around the content panels."
         }
       ]
     },
