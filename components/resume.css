@@ -14,8 +14,9 @@
 .resume-head .resume-headline { margin-top: 16px; font-weight: 600; }
 .resume-head .resume-summary { margin-top: 16px; max-width: 80ch; }
 
-.resume-cols { display: grid; grid-template-columns: minmax(0, 1fr) 256px; grid-template-rows: auto 1fr; column-gap: 64px; row-gap: 40px; padding-top: 40px; }
-.resume-main { grid-column: 1; grid-row: 1 / span 2; }
+.resume-cols { display: grid; grid-template-columns: minmax(0, 1fr) 256px; grid-template-rows: auto 1fr; column-gap: 32px; row-gap: 40px; padding-top: 40px; }
+/* thin grey line between the columns, the same as on the PDF resume */
+.resume-main { grid-column: 1; grid-row: 1 / span 2; padding-right: 32px; border-right: 1px solid #aaa; }
 .resume-contact { grid-column: 2; grid-row: 1; }
 .resume-side { grid-column: 2; grid-row: 2; }
 .resume-main > section + section, .resume-side > section + section { margin-top: 40px; }
@@ -37,6 +38,7 @@
   .resume-sheet { padding: 32px; }
   .resume-cols { display: block; padding-top: 32px; }
   .resume-main, .resume-side { margin-top: 40px; }
+  .resume-main { padding-right: 0; border-right: 0; }
 }
 @media (max-width: 600px) {
   .resume { padding-top: 24px; padding-bottom: 56px; }
