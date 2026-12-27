@@ -155,6 +155,7 @@ h2 {
   gap: 16px; /* icons sit right after the line */
 }
 .footer-line { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.4; }
+.footer-copyright { margin: 0 0 0 auto; font-size: 13px; font-weight: 400; line-height: 1.4; } /* far right; own row on small screens */
 .footer-links { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
 .footer-links a {
   display: flex;
@@ -169,6 +170,10 @@ h2 {
 .footer-links a:hover { color: var(--red); }
 .footer-links a:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .footer-links a { transition: none; } }
+@media (max-width: 800px) {
+  .footer-inner { flex-wrap: wrap; }
+  .footer-copyright { flex-basis: 100%; margin-left: 0; }
+}
 
 /* section headers share the case study headline sizes: 40 / 34 / 28 */
 @media (max-width: 1000px) {
