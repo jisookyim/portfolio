@@ -72,11 +72,11 @@
 }
 .polaroid-page2-second .about-tape, .polaroid-page2-feature .about-tape, .polaroid-page4-second .about-tape { left: auto; right: -28px; transform: rotate(36deg); }
 
-/* page 2: Ji-Sook first on the left, Budapest a little lower on the right, and the gold puzzle centered under both, its corner tucked behind the first photo, so neither bottom corner looks empty */
+/* page 2: Ji-Sook first on the left, Budapest a little lower on the right and overlapping it, and the gold puzzle centered under both, its corner tucked behind the first photo, so neither bottom corner looks empty */
 .journal-photos-three { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; align-items: start; margin: 0 -18px 0 -12px; }
 .polaroid-page2-first { --c: var(--signal-yellow); z-index: 2; grid-area: 1 / 1; transform: rotate(-2.5deg); }
 .polaroid-page2-first img { aspect-ratio: 4 / 5; }
-.polaroid-page2-second { --c: var(--periwinkle); grid-area: 1 / 2; margin: 20px 0 0 12px; transform: rotate(3deg); }
+.polaroid-page2-second { --c: var(--periwinkle); z-index: 3; grid-area: 1 / 2; margin: 24px 0 0 -16px; transform: rotate(3deg); }
 .polaroid-page2-second img { aspect-ratio: 5 / 4; }
 .polaroid-page2-feature { --c: var(--coral); z-index: 1; grid-area: 2 / 1 / 3 / 3; justify-self: center; width: 54%; margin: -44px 0 0 24px; transform: rotate(-1.5deg); }
 
@@ -105,7 +105,7 @@
   .journal-page + .journal-page { padding-top: 8px; }
   .about-qa h2 { font-size: 36px; }
   .polaroid figcaption { font-size: 19px; }
-  .journal-photos-three { display: flex; flex-direction: column; gap: 20px; }
+  .journal-photos-three { display: flex; flex-direction: column; gap: 30px; }
   .polaroid-page2-first { width: 84%; margin-left: -4px; }
   .polaroid-page2-feature { width: 90%; align-self: flex-end; margin: 0 -4px 0 0; }
   .polaroid-page2-second { width: 78%; margin: 0 0 0 -4px; }
