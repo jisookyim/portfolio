@@ -1,0 +1,57 @@
+<!-- Contact page template. Do not edit contact/index.html; edit this file or content/contact.json, then run: node scripts/build-site.mjs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Ji-Sook Yim</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/site.css">
+<link rel="stylesheet" href="../components/theme-departure-board.css">
+<link rel="stylesheet" href="../components/cursor.css">
+<link rel="stylesheet" href="../components/contact.css">
+</head>
+<body>
+
+{{site_header}}
+
+<main class="page-width contact">
+  <div class="contact-sheet">
+    <h1>{{title}}</h1>
+    <p class="contact-intro">{{intro}}</p>
+    <section>
+      <h2>Email</h2>
+      <p class="contact-row">{{email_link}} <button class="contact-copy" type="button" data-email="{{email}}" hidden>Copy<span class="sr-only"> email address</span></button><span class="contact-status" role="status"></span></p>
+    </section>
+    <section>
+      <h2>LinkedIn</h2>
+      <p class="contact-row">{{linkedin}}</p>
+    </section>
+  </div>
+</main>
+
+{{site_footer}}
+
+<script>
+  // Copy button: only shown where the browser can copy. The email link works without it.
+  (() => {
+    const button = document.querySelector(".contact-copy"), status = document.querySelector(".contact-status");
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    let timer;
+    button.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText([...atob(button.dataset.email)].reverse().join("")); status.textContent = "Copied!"; }
+      catch { status.textContent = "Couldn’t copy. Please select the address instead."; }
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ""; }, 4000);
+    });
+  })();
+</script>
+<script src="../components/cursor.js" defer></script>
+</body>
+</html>

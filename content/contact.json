@@ -1,0 +1,13 @@
+{
+  "title": "Let’s Connect!",
+  "description": "Get in touch with Ji-Sook Yim by email or on LinkedIn.",
+  "intro": "Want to learn more or knowledge share? Send me a note or connect on LinkedIn.",
+  "email": {
+    "name": "yimjisook",
+    "provider": "gmail"
+  },
+  "linkedin": {
+    "text": "linkedin.com/in/jisookyim",
+    "href": "https://www.linkedin.com/in/jisookyim/"
+  }
+}
