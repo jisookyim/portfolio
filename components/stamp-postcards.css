@@ -21,6 +21,13 @@
 }
 .stamps > .stamp:has(.stamp-trigger:focus-visible) { transform: rotate(0deg) scale(1.05); }
 
+/* ripple: as the stamps scroll into view, each one makes its hover move once, in turn, then rests.
+   It shows they respond before anyone hovers. stamp-postcards.js adds the class. */
+@media (prefers-reduced-motion: no-preference) {
+  .stamps > .stamp.is-rippling { animation: stamp-ripple .8s ease-in-out var(--ripple-delay, 0ms); }
+}
+@keyframes stamp-ripple { 45%, 55% { transform: rotate(0deg) scale(1.05); } }
+
 .pc-overlay {
   position: fixed;
   inset: 0;

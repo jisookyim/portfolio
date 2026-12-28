@@ -193,6 +193,55 @@
     stamp.appendChild(control);
   });
 
+  // ripple: the first time a row of stamps scrolls into view, each stamp makes its hover move, left to right.
+  // It waits for the passport cover intro, and ends for good once someone clicks, taps or tabs to a stamp.
+  // Hovering does not end it: the page scrolling under a still mouse also counts as a hover.
+  function setUpRipple() {
+    if (reduce.matches || !("IntersectionObserver" in window)) return;
+    var root = document.documentElement;
+    // skip the miniature passport the cover intro makes
+    var waiting = Array.prototype.filter.call(document.querySelectorAll(".stamps > .stamp"), function (stamp) {
+      return !stamp.closest(".pp-mini-clone");
+    });
+    var stamps = waiting.slice();
+    function middle(stamp) { var box = stamp.getBoundingClientRect(); return box.top + box.height / 2; }
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || waiting.indexOf(entry.target) < 0) return;
+        var line = middle(entry.target);
+        var row = waiting.filter(function (stamp) { return Math.abs(middle(stamp) - line) < 40; });
+        row.forEach(function (stamp, order) {
+          watcher.unobserve(stamp);
+          stamp.style.setProperty("--ripple-delay", order * 160 + "ms");
+          stamp.classList.add("is-rippling");
+        });
+        waiting = waiting.filter(function (stamp) { return row.indexOf(stamp) < 0; });
+      });
+    }, { threshold: .6, rootMargin: "0px 0px -10%" });
+    var intro = new MutationObserver(start);
+    function start() {
+      if (root.classList.contains("pp-intro")) return;
+      intro.disconnect();
+      stamps.forEach(function (stamp) { watcher.observe(stamp); });
+    }
+    function stop() {
+      intro.disconnect();
+      watcher.disconnect();
+      stamps.forEach(function (stamp) {
+        stamp.classList.remove("is-rippling");
+        stamp.removeEventListener("pointerdown", stop);
+        stamp.removeEventListener("focusin", stop);
+      });
+    }
+    stamps.forEach(function (stamp) {
+      stamp.addEventListener("pointerdown", stop);
+      stamp.addEventListener("focusin", stop);
+    });
+    intro.observe(root, { attributes: true, attributeFilter: ["class"] });
+    start();
+  }
+  setUpRipple();
+
   overlay.addEventListener("click", function (event) { if (event.target === overlay) close(); });
   closeButton.addEventListener("click", close);
   prev.addEventListener("click", function () { move(-1); });
