@@ -1,7 +1,7 @@
 // Light, cookie-free analytics (Umami). Umami's own script, loaded right after this one, counts page views.
 // This file adds three things:
 // 1. A private link so Ji-Sook's own visits don't count: open /?skip-me once in each browser (/?count-me undoes it).
-// 2. Named clicks: stamps, case study cards, email and links to other sites.
+// 2. Named clicks: stamps, case study cards, AI Lab entries, email and links to other sites.
 // 3. A signal when someone leaves a page, so visits to a single page still show how long they lasted.
 // Never send names, email addresses or anything someone types.
 (function () {
@@ -29,14 +29,31 @@
     if (window.umami && window.umami.track) window.umami.track(name, details);
   }
 
+  // Each stamp, case study, AI Lab entry and outside site gets its own name in Umami's event list.
+  var stampNames = { mentorship: "Mentorship", sxsw: "SXSW", solo: "Solo travel", swatch: "Swatch", piano: "Piano", jigsaw: "Jigsaw" };
+  var siteNames = { "linkedin.com": "LinkedIn", "youtube.com": "YouTube", "adplist.org": "ADPList", "instagram.com": "Instagram" };
+
+  // the heading of the card a link sits in, e.g. "Personalized Guidance"
+  function heading(link, card, title) {
+    var box = link.closest(card), text = box && box.querySelector(title);
+    return text ? text.textContent.trim() : link.pathname;
+  }
+  function clickName(target) {
+    var stamp = target.matches(".stamp-trigger") && target.closest("[data-stamp]");
+    if (stamp) return "Stamp: " + (stampNames[stamp.dataset.stamp] || stamp.dataset.stamp);
+    if (target.matches(".bp-cta")) return "Case study: " + heading(target, ".boarding-pass", ".bp-title");
+    if (target.matches(".lab-cta")) return "AI Lab: " + heading(target, ".lab-note", ".lab-note-title");
+    if (target.hasAttribute("data-email") || target.protocol === "mailto:") return "Email";
+    if (target.host && target.host !== location.host) {
+      var site = target.host.replace(/^www\./, "");
+      return "Link: " + (siteNames[site] || site);
+    }
+    return "";
+  }
   document.addEventListener("click", function (event) {
     var target = event.target.closest && event.target.closest("a, button");
-    if (!target) return;
-    var stamp = target.closest("[data-stamp]");
-    if (target.matches(".stamp-trigger") && stamp) { send("Stamp opened", { stamp: stamp.dataset.stamp }); return; }
-    if (target.matches(".bp-cta")) { send("Case study card", { page: target.pathname }); return; }
-    if (target.hasAttribute("data-email") || target.protocol === "mailto:") { send("Email"); return; }
-    if (target.host && target.host !== location.host) send("Outside link", { link: target.host + target.pathname });
+    var name = target && clickName(target);
+    if (name) send(name.slice(0, 50)); // Umami keeps names to 50 characters
   }, true);
 
   // time actually spent looking at the page; a tab in the background doesn't count
@@ -46,7 +63,7 @@
     var spent = Math.round((Date.now() - since) / 1000);
     since = null;
     seconds += spent;
-    if (spent >= 3) send("Left page", { seconds: seconds });
+    if (spent >= 3) send("Time on page", { seconds: seconds });
   }
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) leave();
