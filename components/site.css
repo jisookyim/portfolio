@@ -156,6 +156,23 @@ h2 {
 }
 .footer-line { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.4; }
 .footer-copyright { margin: 0 0 0 auto; font-size: 13px; font-weight: 400; line-height: 1.4; } /* far right; own row on small screens */
+/* short confirmation after opening the private "don't count me" link (analytics.js) */
+.analytics-note {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1000;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  margin: 0;
+  padding: 12px 16px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
 .footer-links { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0; }
 .footer-links a {
   display: flex;

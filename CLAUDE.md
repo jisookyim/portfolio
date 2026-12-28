@@ -17,7 +17,8 @@ This repository holds the portfolio website for Ji-Sook Yim (Product & UX Design
 - `components/recommendation.html` and `.css`: the recommendation card, shared by every recommendation.
 - `content/homepage.md`: homepage text.
 - `content/case-study-pages/`: one JSON file per case study page (summary, details, sections made of reusable blocks). Each builds to `/<file-name>/index.html`; do not hand-edit those generated pages.
-- `components/site-header.html` and `site-footer.html`: the nav and footer shared by every page.
+- `components/site-header.html` and `site-footer.html`: the nav and footer shared by every page. The footer also loads analytics on every page.
+- `components/analytics.js`: light, cookie-free analytics (Umami, counting only on jisookyim.com). Adds named clicks, time on page, and the `/?skip-me` link that stops counting visits from that browser. Ji-Sook chose not to have a privacy sentence in the footer (too long).
 - `content/ai-lab.json`: the AI Lab page (title, intro, arrival card and stamp wording, and one entry per experiment: title, type, source, cta_text, href, image). Builds to `/ai-lab/index.html` with `templates/ai-lab.html` and `components/ai-lab.css`; images live in `assets/ai-lab/`.
 - `content/resume.json`: the Resume page. Builds to `/resume/index.html` with `templates/resume.html` and `components/resume.css`. Public, so keep private details out of it.
 - `content/about.json`: the About page journal (exactly four questions and answers, plus five taped photos; each photo's `spot` says which page and position it goes in). Builds to `/about/index.html` with `templates/about.html` and `components/about.css`; photos live in `assets/about/`, except the gold puzzle, which is shared with the homepage (`assets/stamps/`).
